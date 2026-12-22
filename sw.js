@@ -1,4 +1,4 @@
-const CACHE = 'forchheim-food-v3';
+const CACHE = 'forchheim-food-v4';
 const ASSETS = [
   './',
   './index.html',

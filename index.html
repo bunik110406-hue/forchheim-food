@@ -131,7 +131,7 @@
     .btn-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--card); color: var(--fg); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; }
     .btn-full { width: 100%; padding: 13px; font-size: 14px; font-weight: 700; border-radius: 14px; }
     .btn-danger { background: transparent; color: var(--err); border: 1px solid var(--err); padding: 10px 12px; border-radius: 12px; width: 100%; }
-    .btn-chip { background: var(--secondary); color: var(--fg); padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .btn-chip { background: var(--secondary); color: var(--fg); padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
     .btn-miss { background: var(--secondary); color: var(--muted); padding: 5px 9px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
     .btn-miss.active { background: rgba(248, 113, 113, 0.16); color: var(--err); }
     .btn-link { background: var(--secondary); color: var(--fg); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px; }
@@ -234,11 +234,21 @@
     .cart-ru { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .del-btn { background: var(--secondary); color: var(--muted); width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    /* Big hero total */
+    /* Hero total */
     .hero-total { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 9px; border-top: 1px solid var(--border); }
     .kpi-label { font-size: 12px; color: var(--muted); }
     .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+    /* Quick add inline form in center Cart tab */
+    .inline-add-form { display: flex; flex-direction: column; gap: 8px; }
+    .inline-add-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quick-chip {
+      background: var(--secondary); color: var(--fg); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .quick-chip.on { background: color-mix(in srgb, var(--primary) 16%, var(--card)); border-color: var(--primary); color: var(--primary); }
 
     /* History card */
     .hist-card {
@@ -249,7 +259,7 @@
     .hist-detail { border-top: 1px solid var(--border); padding-top: 8px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 
     .tabs-view { display: flex; flex-direction: column; gap: 10px; }
-    .empty { font-size: 13px; color: var(--muted); text-align: center; padding: 16px 8px; margin: 0; }
+    .empty { font-size: 13px; color: var(--muted); text-align: center; padding: 14px 8px; margin: 0; }
     .store-links { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Bottom nav */
@@ -266,7 +276,7 @@
       padding: 6px 4px; border-radius: 12px; font-size: 12px; font-weight: 500;
     }
     .nav-btn.active { color: var(--primary); font-weight: 700; background: var(--secondary); }
-    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn svg { width: 22px; height: 22px; }
     .nav-badge {
       position: absolute; top: 2px; right: calc(50% - 25px);
       min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
@@ -289,12 +299,11 @@
     .sheet-title { margin: 0; font-size: 17px; font-weight: 700; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-    input[type="number"], input[type="text"], select, textarea {
+    input[type="number"], input[type="text"], select {
       width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; font-size: 15px; font-family: inherit; outline: none;
     }
-    textarea { resize: vertical; min-height: 76px; font-size: 14px; }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input:focus, select:focus { border-color: var(--primary); }
     .theme-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .theme-pill { padding: 9px 6px; border-radius: 12px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
     .theme-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
@@ -313,15 +322,12 @@
         <h1 class="title">Наша кухня</h1>
         <p id="header-sub" class="subtitle">Форхайм · Lidl & E center Sorge</p>
       </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button id="open-add-item-btn" type="button" class="btn-primary">+ Товар</button>
-        <button id="open-settings-btn" type="button" class="btn-icon" aria-label="Настройки">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
+      <button id="open-settings-btn" type="button" class="btn-icon" aria-label="Настройки">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </header>
 
-    <!-- Live Budget Strip (tap jumps to Cart!) -->
+    <!-- Live Budget Strip (tap jumps to Cart) -->
     <div id="budget-strip" class="budget-strip">
       <div class="row-between" style="font-size:12px">
         <span><strong id="strip-mode-lbl">Корзина</strong> · <span id="strip-count" class="muted">0 поз.</span></span>
@@ -331,12 +337,12 @@
         <div id="strip-main-bar" class="bar-seg" style="width:0%;background:var(--primary)"></div>
       </div>
       <div class="row-between" style="font-size:12px">
-        <span id="strip-week" class="muted">Авто-акции загружаются…</span>
+        <span id="strip-week" class="muted">Акции загружаются…</span>
         <span id="strip-left" class="mono ok" style="font-weight:700">осталось 83 €</span>
       </div>
     </div>
 
-    <!-- TAB 1: DEALS & SEARCH -->
+    <!-- TAB 1 (LEFT): DEALS & SEARCH -->
     <main id="view-deals" class="tabs-view">
       <div class="search-wrap">
         <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -366,78 +372,59 @@
       <div id="deals-results" style="display:flex;flex-direction:column;gap:8px"></div>
     </main>
 
-    <!-- TAB 2: MY DISHES -->
-    <main id="view-dishes" class="tabs-view hidden">
-      <div class="card">
-        <div class="row-between">
-          <div>
-            <h2 style="margin:0;font-size:15px;font-weight:700">Мои блюда</h2>
-            <p class="subtitle">Создавай свои блюда и кидай их ингредиенты в корзину одним тапом</p>
+    <!-- TAB 2 (CENTER): CART — ADD ANY PRODUCT + REVIEW + READY -->
+    <main id="view-cart" class="tabs-view hidden">
+      <!-- Quick inline add ANY product -->
+      <section class="card">
+        <div style="font-size:15px;font-weight:700">Добавить любой продукт</div>
+        <form id="inline-add-form" class="inline-add-form">
+          <input id="ia-name" type="text" required placeholder="Название (например: колбаса, Eier, хлеб…)" />
+          <div class="inline-add-row">
+            <select id="ia-store">
+              <option value="lidl">Lidl (Bügstr. 80)</option>
+              <option value="edeka">E center Sorge</option>
+              <option value="other">Любой магазин</option>
+            </select>
+            <input id="ia-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Цена €" class="mono" />
           </div>
-          <button id="open-dish-btn" type="button" class="btn-primary">+ Блюдо</button>
+          <button type="submit" class="btn-primary btn-full">+ Добавить в корзину</button>
+        </form>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Быстро в 1 тап:</div>
+          <div id="quick-chips" class="quick-chips"></div>
         </div>
-      </div>
-      <div id="dishes-list" style="display:flex;flex-direction:column;gap:9px"></div>
-      <div class="section-head"><span>Обычные продукты (всегда в Lidl и E center)</span></div>
-      <div id="quick-base-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+
+      <!-- Cart totals + items + Ready button -->
+      <div id="cart-items-stage" style="display:flex;flex-direction:column;gap:10px"></div>
     </main>
 
-    <!-- TAB 3: CART / ACTIVE WEEKLY PACK / HISTORY -->
-    <main id="view-cart" class="tabs-view hidden">
-      <div id="cart-stage"></div>
+    <!-- TAB 3 (RIGHT): WEEKLY PACK (CHECKOUT IN STORE) + HISTORY -->
+    <main id="view-trip" class="tabs-view hidden">
+      <div id="trip-stage" style="display:flex;flex-direction:column;gap:10px"></div>
       <div id="history-stage" style="display:flex;flex-direction:column;gap:9px"></div>
     </main>
   </div>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Navigation: Скидки | Корзина (CENTER!) | Закуп (Пт) -->
   <nav class="bottom-nav">
     <div class="nav-inner">
       <button type="button" data-nav="deals" class="nav-btn active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span>Акции</span>
-      </button>
-      <button type="button" data-nav="dishes" class="nav-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M9 5c0 2 2 2 2 4M13 5c0 2 2 2 2 4"/></svg>
-        <span>Мои блюда</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        <span>Скидки</span>
       </button>
       <button type="button" data-nav="cart" class="nav-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-        <span id="nav-cart-label">Корзина</span>
+        <span>Корзина</span>
         <span id="nav-cart-badge" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" data-nav="trip" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span id="nav-trip-label">Закуп (Пт)</span>
+        <span id="nav-trip-badge" class="nav-badge hidden">0</span>
       </button>
     </div>
   </nav>
-
-  <!-- Modal: Add Custom Item -->
-  <div id="item-backdrop" class="backdrop hidden">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3 class="sheet-title">Добавить товар в корзину</h3>
-        <button id="item-close" type="button" class="btn-chip">Закрыть</button>
-      </div>
-      <form id="item-form" style="display:flex;flex-direction:column;gap:11px">
-        <label class="field">Название (на немецком или русском)
-          <input id="it-de" type="text" required placeholder="Например: Wiener Würstchen" />
-        </label>
-        <label class="field">Перевод / заметка (необязательно)
-          <input id="it-ru" type="text" placeholder="Например: Венские сосиски" />
-        </label>
-        <div class="form-grid">
-          <label class="field">Цена (€)
-            <input id="it-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="2.49" class="mono" />
-          </label>
-          <label class="field">Магазин
-            <select id="it-store">
-              <option value="lidl">Lidl (Bügstr. 80)</option>
-              <option value="edeka">E center Sorge</option>
-              <option value="other">Любой</option>
-            </select>
-          </label>
-        </div>
-        <button type="submit" class="btn-primary btn-full">Добавить</button>
-      </form>
-    </div>
-  </div>
 
   <!-- Modal: Add Custom Deal -->
   <div id="deal-backdrop" class="backdrop hidden">
@@ -468,25 +455,6 @@
           <input id="dl-valid" type="text" placeholder="2026-12-26" />
         </label>
         <button type="submit" class="btn-primary btn-full">Сохранить</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Create Dish -->
-  <div id="dish-backdrop" class="backdrop hidden">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3 class="sheet-title">Новое своё блюдо</h3>
-        <button id="dish-close" type="button" class="btn-chip">Закрыть</button>
-      </div>
-      <form id="dish-form" style="display:flex;flex-direction:column;gap:11px">
-        <label class="field">Название блюда
-          <input id="ds-name" type="text" required placeholder="Например: Паста с курицей" />
-        </label>
-        <label class="field">Ингредиенты (по строке: название; цена; магазин)
-          <textarea id="ds-ings" required placeholder="Hähnchenbrust (Куриное филе); 4.99; lidl&#10;Spaghetti (Спагетти); 0.89; lidl&#10;Sahne (Сливки); 0.99; edeka"></textarea>
-        </label>
-        <button type="submit" class="btn-primary btn-full">Сохранить блюдо</button>
       </form>
     </div>
   </div>
@@ -541,7 +509,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORE_KEY = 'forchheim_food_v3';
+    const STORE_KEY = 'forchheim_food_v4';
 
     const STORE_META = {
       lidl:  { label: 'Lidl', short: 'Lidl', addr: 'Bügstraße 80, 91301 Forchheim', map: 'https://www.google.com/maps/search/?api=1&query=Lidl+B%C3%BCgstra%C3%9Fe+80+91301+Forchheim', badge: 'badge-lidl' },
@@ -555,66 +523,66 @@
     };
 
     const BASE_CATALOG = [
-      { id: 'b-wiener', store: 'lidl', category: 'meat', deName: 'Wiener Würstchen (8 Stk.)', ruName: 'Венские сосиски', price: 2.99, size: '400 г' },
-      { id: 'b-bockwurst', store: 'lidl', category: 'meat', deName: 'Bockwurst', ruName: 'Сосиски боквурст (крупные)', price: 2.49, size: '380 г' },
-      { id: 'b-fleischwurst', store: 'lidl', category: 'meat', deName: 'Fleischwurst / Lyoner', ruName: 'Варёная колбаса (как докторская)', price: 2.29, size: '400 г' },
-      { id: 'b-salami', store: 'lidl', category: 'meat', deName: 'Salami klassisch (Aufschnitt)', ruName: 'Колбаса салями (нарезка)', price: 1.79, size: '150 г' },
-      { id: 'b-mortadella', store: 'lidl', category: 'meat', deName: 'Mortadella (Aufschnitt)', ruName: 'Варёная колбаса мортаделла', price: 1.29, size: '200 г' },
-      { id: 'b-kochschinken', store: 'lidl', category: 'meat', deName: 'Kochschinken', ruName: 'Варёная ветчина (нарезка)', price: 1.69, size: '200 г' },
-      { id: 'b-haehnchenwurst', store: 'lidl', category: 'meat', deName: 'Geflügel-Fleischwurst', ruName: 'Куриная варёная колбаса', price: 1.99, size: '400 г' },
+      { id: 'b-wiener', store: 'lidl', category: 'meat', deName: 'Wiener Würstchen (8 Stk.)', ruName: 'Венские сосиски', price: 2.99, size: '400 г', quick: 'Сосиски' },
+      { id: 'b-bockwurst', store: 'lidl', category: 'meat', deName: 'Bockwurst', ruName: 'Сосиски боквурст', price: 2.49, size: '380 г' },
+      { id: 'b-fleischwurst', store: 'lidl', category: 'meat', deName: 'Fleischwurst / Lyoner', ruName: 'Варёная колбаса', price: 2.29, size: '400 г', quick: 'Колбаса' },
+      { id: 'b-salami', store: 'lidl', category: 'meat', deName: 'Salami klassisch (Aufschnitt)', ruName: 'Салями (нарезка)', price: 1.79, size: '150 г', quick: 'Салями' },
+      { id: 'b-mortadella', store: 'lidl', category: 'meat', deName: 'Mortadella (Aufschnitt)', ruName: 'Мортаделла', price: 1.29, size: '200 г' },
+      { id: 'b-kochschinken', store: 'lidl', category: 'meat', deName: 'Kochschinken', ruName: 'Ветчина (нарезка)', price: 1.69, size: '200 г' },
+      { id: 'b-haehnchenwurst', store: 'lidl', category: 'meat', deName: 'Geflügel-Fleischwurst', ruName: 'Куриная колбаса', price: 1.99, size: '400 г' },
       { id: 'b-leberwurst', store: 'edeka', category: 'meat', deName: 'Leberwurst / Teewurst', ruName: 'Печёночная / чайная колбаса', price: 1.59, size: '150 г' },
       { id: 'b-bratwurst', store: 'lidl', category: 'meat', deName: 'Rostbratwurst', ruName: 'Колбаски для жарки', price: 2.99, size: '400 г' },
       { id: 'b-bacon', store: 'lidl', category: 'meat', deName: 'Frühstücksspeck / Bacon', ruName: 'Бекон (нарезка)', price: 1.79, size: '125 г' },
-      { id: 'b-chicken', store: 'lidl', category: 'meat', deName: 'Hähnchenbrustfilet', ruName: 'Куриное филе (грудка)', price: 4.99, size: '500–600 г' },
+      { id: 'b-chicken', store: 'lidl', category: 'meat', deName: 'Hähnchenbrustfilet', ruName: 'Куриное филе', price: 4.99, size: '500–600 г', quick: 'Курица' },
       { id: 'b-thighs', store: 'lidl', category: 'meat', deName: 'Hähnchenoberkeulen / Schenkel', ruName: 'Куриные бёдра / окорочка', price: 3.49, size: '1 кг' },
-      { id: 'b-hack', store: 'lidl', category: 'meat', deName: 'Hackfleisch gemischt', ruName: 'Фарш смешанный', price: 3.99, size: '500 г' },
-      { id: 'b-pute', store: 'lidl', category: 'meat', deName: 'Putenbrust / Putengeschnetzeltes', ruName: 'Индейка филе / кусочками', price: 4.49, size: '400 г' },
-      { id: 'b-tuna', store: 'lidl', category: 'fish', deName: 'Thunfisch in eigenem Saft', ruName: 'Тунец консервированный', price: 1.49, size: '195 г' },
-      { id: 'b-salmon', store: 'lidl', category: 'fish', deName: 'Räucherlachs', ruName: 'Копчёный лосось (нарезка)', price: 3.49, size: '100 г' },
-      { id: 'b-eggs', store: 'lidl', category: 'dairy', deName: 'Eier Bodenhaltung (10 Stk.)', ruName: 'Яйца куриные', price: 2.29, size: '10 шт.' },
-      { id: 'b-milk', store: 'lidl', category: 'dairy', deName: 'H-Milch / Vollmilch 1,5%', ruName: 'Молоко', price: 1.09, size: '1 л' },
-      { id: 'b-gouda', store: 'lidl', category: 'dairy', deName: 'Gouda jung (Scheiben)', ruName: 'Сыр гауда (нарезка)', price: 2.99, size: '400 г' },
-      { id: 'b-frischkaese', store: 'lidl', category: 'dairy', deName: 'Frischkäse Natur / Kräuter', ruName: 'Творожный сыр (крем-чиз)', price: 1.19, size: '200 г' },
-      { id: 'b-mozzarella', store: 'lidl', category: 'dairy', deName: 'Mozzarella', ruName: 'Сыр моцарелла', price: 0.99, size: '125 г' },
-      { id: 'b-butter', store: 'lidl', category: 'dairy', deName: 'Deutsche Markenbutter', ruName: 'Сливочное масло', price: 2.29, size: '250 г' },
+      { id: 'b-hack', store: 'lidl', category: 'meat', deName: 'Hackfleisch gemischt', ruName: 'Фарш смешанный', price: 3.99, size: '500 г', quick: 'Фарш' },
+      { id: 'b-pute', store: 'lidl', category: 'meat', deName: 'Putenbrust / Putengeschnetzeltes', ruName: 'Индейка филе', price: 4.49, size: '400 г' },
+      { id: 'b-tuna', store: 'lidl', category: 'fish', deName: 'Thunfisch in eigenem Saft', ruName: 'Тунец консерв.', price: 1.49, size: '195 г' },
+      { id: 'b-salmon', store: 'lidl', category: 'fish', deName: 'Räucherlachs', ruName: 'Копчёный лосось', price: 3.49, size: '100 г' },
+      { id: 'b-eggs', store: 'lidl', category: 'dairy', deName: 'Eier Bodenhaltung (10 Stk.)', ruName: 'Яйца куриные', price: 2.29, size: '10 шт.', quick: 'Яйца' },
+      { id: 'b-milk', store: 'lidl', category: 'dairy', deName: 'H-Milch / Vollmilch 1,5%', ruName: 'Молоко', price: 1.09, size: '1 л', quick: 'Молоко' },
+      { id: 'b-gouda', store: 'lidl', category: 'dairy', deName: 'Gouda jung (Scheiben)', ruName: 'Сыр гауда', price: 2.99, size: '400 г', quick: 'Сыр' },
+      { id: 'b-frischkaese', store: 'lidl', category: 'dairy', deName: 'Frischkäse Natur / Kräuter', ruName: 'Творожный сыр', price: 1.19, size: '200 г' },
+      { id: 'b-mozzarella', store: 'lidl', category: 'dairy', deName: 'Mozzarella', ruName: 'Моцарелла', price: 0.99, size: '125 г' },
+      { id: 'b-butter', store: 'lidl', category: 'dairy', deName: 'Deutsche Markenbutter', ruName: 'Сливочное масло', price: 2.29, size: '250 г', quick: 'Масло' },
       { id: 'b-quark', store: 'lidl', category: 'dairy', deName: 'Magerquark / Speisequark', ruName: 'Творог мягкий', price: 1.39, size: '500 г' },
       { id: 'b-yogurt', store: 'lidl', category: 'dairy', deName: 'Naturjoghurt 3,5%', ruName: 'Йогурт натуральный', price: 1.69, size: '1 кг' },
-      { id: 'b-skyr', store: 'lidl', category: 'dairy', deName: 'Skyr Natur', ruName: 'Скир (белковый йогурт)', price: 1.49, size: '500 г' },
+      { id: 'b-skyr', store: 'lidl', category: 'dairy', deName: 'Skyr Natur', ruName: 'Скир', price: 1.49, size: '500 г' },
       { id: 'b-schmand', store: 'lidl', category: 'dairy', deName: 'Schmand / Saure Sahne', ruName: 'Сметана', price: 0.99, size: '200 г' },
       { id: 'b-sahne', store: 'lidl', category: 'dairy', deName: 'Schlagsahne / Kochsahne', ruName: 'Сливки', price: 0.99, size: '200 мл' },
-      { id: 'b-potatoes', store: 'lidl', category: 'produce', deName: 'Speisekartoffeln', ruName: 'Картофель', price: 2.49, size: '2,5 кг' },
-      { id: 'b-onions', store: 'lidl', category: 'produce', deName: 'Speisezwiebeln', ruName: 'Лук репчатый', price: 1.29, size: '1 кг' },
+      { id: 'b-potatoes', store: 'lidl', category: 'produce', deName: 'Speisekartoffeln', ruName: 'Картофель', price: 2.49, size: '2,5 кг', quick: 'Картошка' },
+      { id: 'b-onions', store: 'lidl', category: 'produce', deName: 'Speisezwiebeln', ruName: 'Лук репчатый', price: 1.29, size: '1 кг', quick: 'Лук' },
       { id: 'b-carrots', store: 'lidl', category: 'produce', deName: 'Möhren / Karotten', ruName: 'Морковь', price: 0.99, size: '1 кг' },
-      { id: 'b-tomatoes', store: 'edeka', category: 'produce', deName: 'Rispentomaten / Cherrytomaten', ruName: 'Помидоры', price: 2.29, size: '500 г' },
-      { id: 'b-cucumber', store: 'lidl', category: 'produce', deName: 'Salatgurke', ruName: 'Огурец', price: 0.99, size: '1 шт.' },
-      { id: 'b-pepper', store: 'lidl', category: 'produce', deName: 'Paprika Mix (500 g)', ruName: 'Перец сладкий (микс)', price: 1.99, size: '500 г' },
+      { id: 'b-tomatoes', store: 'edeka', category: 'produce', deName: 'Rispentomaten / Cherrytomaten', ruName: 'Помидоры', price: 2.29, size: '500 г', quick: 'Помидоры' },
+      { id: 'b-cucumber', store: 'lidl', category: 'produce', deName: 'Salatgurke', ruName: 'Огурец', price: 0.99, size: '1 шт.', quick: 'Огурец' },
+      { id: 'b-pepper', store: 'lidl', category: 'produce', deName: 'Paprika Mix (500 g)', ruName: 'Перец сладкий', price: 1.99, size: '500 г' },
       { id: 'b-garlic', store: 'lidl', category: 'produce', deName: 'Knoblauch', ruName: 'Чеснок', price: 0.99, size: 'сетка' },
-      { id: 'b-bananas', store: 'lidl', category: 'produce', deName: 'Bananen', ruName: 'Бананы', price: 1.49, size: '1 кг' },
+      { id: 'b-bananas', store: 'lidl', category: 'produce', deName: 'Bananen', ruName: 'Бананы', price: 1.49, size: '1 кг', quick: 'Бананы' },
       { id: 'b-apples', store: 'lidl', category: 'produce', deName: 'Äpfel (Elstar / Gala)', ruName: 'Яблоки', price: 1.99, size: '1,5 кг' },
       { id: 'b-lemon', store: 'lidl', category: 'produce', deName: 'Zitronen', ruName: 'Лимоны', price: 1.29, size: '500 г' },
       { id: 'b-salad', store: 'edeka', category: 'produce', deName: 'Eisbergsalat / Mix-Salat', ruName: 'Салат свежий', price: 1.29, size: '1 шт.' },
-      { id: 'b-bread', store: 'lidl', category: 'pantry', deName: 'Toastbrot / Mischbrot', ruName: 'Хлеб / тостовый хлеб', price: 1.49, size: '500 г' },
+      { id: 'b-bread', store: 'lidl', category: 'pantry', deName: 'Toastbrot / Mischbrot', ruName: 'Хлеб', price: 1.49, size: '500 г', quick: 'Хлеб' },
       { id: 'b-baguette', store: 'lidl', category: 'pantry', deName: 'Bauernbaguette / Aufbackbrötchen', ruName: 'Багет / булочки', price: 0.99, size: 'уп.' },
-      { id: 'b-pasta', store: 'lidl', category: 'pantry', deName: 'Spaghetti / Penne (Nudeln)', ruName: 'Макароны / спагетти', price: 0.89, size: '500 г' },
-      { id: 'b-rice', store: 'lidl', category: 'pantry', deName: 'Langkornreis / Basmatireis', ruName: 'Рис', price: 1.99, size: '1 кг' },
+      { id: 'b-pasta', store: 'lidl', category: 'pantry', deName: 'Spaghetti / Penne (Nudeln)', ruName: 'Макароны', price: 0.89, size: '500 г', quick: 'Макароны' },
+      { id: 'b-rice', store: 'lidl', category: 'pantry', deName: 'Langkornreis / Basmatireis', ruName: 'Рис', price: 1.99, size: '1 кг', quick: 'Рис' },
       { id: 'b-oats', store: 'lidl', category: 'pantry', deName: 'Haferflocken zart', ruName: 'Овсянка', price: 0.79, size: '500 г' },
       { id: 'b-buckwheat', store: 'edeka', category: 'pantry', deName: 'Buchweizen (Gretschka)', ruName: 'Гречка', price: 2.49, size: '500 г' },
-      { id: 'b-oil', store: 'lidl', category: 'pantry', deName: 'Sonnenblumenöl / Rapsöl', ruName: 'Подсолнечное / рапсовое масло', price: 1.79, size: '1 л' },
-      { id: 'b-flour', store: 'lidl', category: 'pantry', deName: 'Weizenmehl Type 405', ruName: 'Мука пшеничная', price: 0.79, size: '1 кг' },
+      { id: 'b-oil', store: 'lidl', category: 'pantry', deName: 'Sonnenblumenöl / Rapsöl', ruName: 'Масло подсолн.', price: 1.79, size: '1 л' },
+      { id: 'b-flour', store: 'lidl', category: 'pantry', deName: 'Weizenmehl Type 405', ruName: 'Мука', price: 0.79, size: '1 кг' },
       { id: 'b-sugar', store: 'lidl', category: 'pantry', deName: 'Zucker / Salz', ruName: 'Сахар / соль', price: 0.99, size: '1 кг' },
-      { id: 'b-tomcan', store: 'lidl', category: 'pantry', deName: 'Passierte / Gehackte Tomaten', ruName: 'Томаты в банке / пассата', price: 0.89, size: '400 г' },
-      { id: 'b-beans', store: 'lidl', category: 'pantry', deName: 'Kidneybohnen / Mais (Dose)', ruName: 'Фасоль / кукуруза (банка)', price: 0.79, size: 'банка' },
+      { id: 'b-tomcan', store: 'lidl', category: 'pantry', deName: 'Passierte / Gehackte Tomaten', ruName: 'Томаты в банке', price: 0.89, size: '400 г' },
+      { id: 'b-beans', store: 'lidl', category: 'pantry', deName: 'Kidneybohnen / Mais (Dose)', ruName: 'Фасоль / кукуруза', price: 0.79, size: 'банка' },
       { id: 'b-ketchup', store: 'lidl', category: 'pantry', deName: 'Tomatenketchup / Senf', ruName: 'Кетчуп / горчица', price: 1.49, size: '500 мл' },
       { id: 'b-mayo', store: 'lidl', category: 'pantry', deName: 'Mayonnaise / Remoulade', ruName: 'Майонез', price: 1.49, size: '500 мл' },
       { id: 'b-pesto', store: 'lidl', category: 'pantry', deName: 'Pesto alla Genovese', ruName: 'Соус песто', price: 1.29, size: '190 г' },
       { id: 'b-coffee', store: 'lidl', category: 'drinks', deName: 'Kaffee / Instantkaffee', ruName: 'Кофе', price: 4.99, size: '500 г' },
       { id: 'b-tea', store: 'lidl', category: 'drinks', deName: 'Schwarzer Tee / Kräutertee', ruName: 'Чай', price: 1.29, size: 'уп.' },
-      { id: 'b-water', store: 'lidl', category: 'drinks', deName: 'Mineralwasser (6×1,5 l)', ruName: 'Вода минеральная', price: 1.98, size: '6×1,5 л' },
-      { id: 'b-juice', store: 'lidl', category: 'drinks', deName: 'Apfelsaft / Orangensaft', ruName: 'Сок яблочный / апельсиновый', price: 1.49, size: '1 л' },
-      { id: 'b-fz-veg', store: 'lidl', category: 'frozen', deName: 'TK-Gemüsemix / Buttergemüse', ruName: 'Замороженные овощи', price: 1.49, size: '750 г' },
-      { id: 'b-fz-fries', store: 'lidl', category: 'frozen', deName: 'Pommes Frites (TK)', ruName: 'Картошка фри (заморозка)', price: 1.99, size: '1 кг' },
-      { id: 'b-fz-pizza', store: 'lidl', category: 'frozen', deName: 'Steinofenpizza (TK)', ruName: 'Пицца замороженная', price: 2.29, size: '350 г' },
-      { id: 'b-fz-pelmeni', store: 'edeka', category: 'frozen', deName: 'Pelmeni (TK)', ruName: 'Пельмени (есть в E center)', price: 3.99, size: '500 г' },
+      { id: 'b-water', store: 'lidl', category: 'drinks', deName: 'Mineralwasser (6×1,5 l)', ruName: 'Вода', price: 1.98, size: '6×1,5 л', quick: 'Вода' },
+      { id: 'b-juice', store: 'lidl', category: 'drinks', deName: 'Apfelsaft / Orangensaft', ruName: 'Сок', price: 1.49, size: '1 л' },
+      { id: 'b-fz-veg', store: 'lidl', category: 'frozen', deName: 'TK-Gemüsemix / Buttergemüse', ruName: 'Заморож. овощи', price: 1.49, size: '750 г' },
+      { id: 'b-fz-fries', store: 'lidl', category: 'frozen', deName: 'Pommes Frites (TK)', ruName: 'Картошка фри', price: 1.99, size: '1 кг' },
+      { id: 'b-fz-pizza', store: 'lidl', category: 'frozen', deName: 'Steinofenpizza (TK)', ruName: 'Пицца (TK)', price: 2.29, size: '350 г' },
+      { id: 'b-fz-pelmeni', store: 'edeka', category: 'frozen', deName: 'Pelmeni (TK)', ruName: 'Пельмени', price: 3.99, size: '500 г' },
     ];
 
     const SYNONYMS = {
@@ -642,11 +610,8 @@
     };
 
     function todayBerlin() {
-      try {
-        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      } catch {
-        return new Date().toISOString().slice(0, 10);
-      }
+      try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+      catch { return new Date().toISOString().slice(0, 10); }
     }
 
     function defaultState() {
@@ -657,25 +622,24 @@
         theme: 'auto',
         settings: { me: 180, gf: 180, weeksMode: '4.33', dayAcc: 'пятницу', dayShort: 'Пт' },
         customDeals: [],
-        dishes: [],
-        cart: [],     // draft items: { id, key, deName, ruName, price, qty, store, isDeal }
-        trip: null,   // locked weekly pack: { id, weekLabel, createdAt, planTotal, actualSpent, items: [{ ...status: 'pending'|'bought'|'missed' }] }
-        history: [],  // completed trips
+        cart: [],
+        trip: null,
+        history: [],
         expandedHist: null,
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem('forchheim_food_v3');
         if (!raw) return defaultState();
         const p = JSON.parse(raw);
         const d = defaultState();
+        const nav = (p.nav === 'deals' || p.nav === 'cart' || p.nav === 'trip') ? p.nav : 'deals';
         return {
-          ...d, ...p,
+          ...d, ...p, nav,
           settings: { ...d.settings, ...(p.settings || {}) },
           customDeals: Array.isArray(p.customDeals) ? p.customDeals : [],
-          dishes: Array.isArray(p.dishes) ? p.dishes : [],
           cart: Array.isArray(p.cart) ? p.cart : [],
           history: Array.isArray(p.history) ? p.history : [],
         };
@@ -730,17 +694,15 @@
       return terms.some((t) => hay.includes(t));
     }
 
-    function currentCollection() { return state.trip ? state.trip.items : state.cart; }
-    function inCartByKey(key) { return currentCollection().some((i) => i.key === key); }
+    function inCartByKey(key) { return state.cart.some((i) => i.key === key); }
 
     function toggleCatalogItem(obj, isDeal) {
-      const arr = currentCollection();
-      const idx = arr.findIndex((i) => i.key === obj.id);
+      const idx = state.cart.findIndex((i) => i.key === obj.id);
       if (idx >= 0) {
-        arr.splice(idx, 1);
+        state.cart.splice(idx, 1);
         showToast('Убрано из корзины');
       } else {
-        const entry = {
+        state.cart.push({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           key: obj.id,
           deName: obj.deName,
@@ -749,10 +711,7 @@
           qty: 1,
           store: obj.store || 'other',
           isDeal: !!isDeal,
-        };
-        if (state.trip) entry.status = 'pending';
-        arr.push(entry);
-        if (state.trip) state.trip.planTotal = state.trip.items.reduce((a, x) => a + lineTotal(x), 0);
+        });
         showToast('Добавлено в корзину');
       }
       save(); render();
@@ -790,50 +749,42 @@
       const s = state.settings;
       const wb = weeklyBudget();
       const deals = activeDeals();
-      const inTrip = !!state.trip;
-      const activeItems = currentCollection();
+      const cSum = cartTotal();
+      const cLeft = wb - cSum;
 
-      const stripUsed = inTrip
-        ? state.trip.items.filter((i) => i.status === 'bought').reduce((a, i) => a + lineTotal(i), 0)
-        : cartTotal();
-      const stripRef = inTrip ? state.trip.planTotal : stripUsed;
-      const stripLeft = wb - (inTrip && state.trip.actualSpent !== '' && state.trip.actualSpent != null ? Number(state.trip.actualSpent) : stripRef);
-
+      // Header & budget strip
       document.getElementById('header-sub').textContent = `Форхайм · ${s.me} + ${s.gf} € / мес`;
-      document.getElementById('strip-mode-lbl').textContent = inTrip ? `Пакет (${s.dayShort})` : 'Корзина';
-      document.getElementById('strip-count').textContent = `${activeItems.length} поз.`;
-      document.getElementById('strip-spent').textContent = eur(inTrip ? stripUsed : cartTotal());
-      document.getElementById('strip-limit').textContent = eur(inTrip ? state.trip.planTotal : wb);
+      document.getElementById('strip-mode-lbl').textContent = 'Корзина';
+      document.getElementById('strip-count').textContent = `${state.cart.length} поз.`;
+      document.getElementById('strip-spent').textContent = eur(cSum);
+      document.getElementById('strip-limit').textContent = eur(wb);
       document.getElementById('strip-week').textContent = `${dealsPayload.weekLabel || 'Акции'} · ${deals.length} шт.`;
       const leftEl = document.getElementById('strip-left');
-      if (inTrip) {
-        const bCnt = state.trip.items.filter((i) => i.status === 'bought').length;
-        const mCnt = state.trip.items.filter((i) => i.status === 'missed').length;
-        leftEl.textContent = `купил ${bCnt}/${state.trip.items.length}${mCnt ? ` · нет ${mCnt}` : ''}`;
-        leftEl.className = 'mono ok';
-      } else {
-        leftEl.textContent = stripLeft < 0 ? `перебор ${eur(Math.abs(stripLeft))}` : `осталось ${eur(stripLeft)}`;
-        leftEl.className = `mono ${stripLeft < 0 ? 'err' : 'ok'}`;
-      }
-      const bDen = Math.max(inTrip ? state.trip.planTotal : wb, stripUsed, 1);
-      document.getElementById('strip-main-bar').style.width = `${Math.min(100, (stripUsed / bDen) * 100).toFixed(1)}%`;
+      leftEl.textContent = cLeft < 0 ? `перебор ${eur(Math.abs(cLeft))}` : `осталось ${eur(cLeft)}`;
+      leftEl.className = `mono ${cLeft < 0 ? 'err' : 'ok'}`;
+      document.getElementById('strip-main-bar').style.width = `${Math.min(100, (cSum / Math.max(wb, cSum, 1)) * 100).toFixed(1)}%`;
 
       document.getElementById('lidl-flyer-link').href = dealsPayload.lidlFlyerUrl || 'https://www.lidl.de/c/online-prospekte/s10005610';
 
       // Bottom nav
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === state.nav));
-      ['deals', 'dishes', 'cart'].forEach((v) => document.getElementById(`view-${v}`).classList.toggle('hidden', state.nav !== v));
-      document.getElementById('nav-cart-label').textContent = inTrip ? `Пакет (${s.dayShort})` : 'Корзина';
-      const badgeEl = document.getElementById('nav-cart-badge');
-      const badgeCount = inTrip ? state.trip.items.filter((i) => i.status === 'pending').length : state.cart.length;
-      if (badgeCount > 0) { badgeEl.textContent = badgeCount; badgeEl.classList.remove('hidden'); }
-      else badgeEl.classList.add('hidden');
+      ['deals', 'cart', 'trip'].forEach((v) => document.getElementById(`view-${v}`).classList.toggle('hidden', state.nav !== v));
+      document.getElementById('nav-trip-label').textContent = `Закуп (${s.dayShort})`;
+
+      const cb = document.getElementById('nav-cart-badge');
+      if (state.cart.length > 0) { cb.textContent = state.cart.length; cb.classList.remove('hidden'); }
+      else cb.classList.add('hidden');
+
+      const tb = document.getElementById('nav-trip-badge');
+      const pendingCnt = state.trip ? state.trip.items.filter((i) => i.status === 'pending').length : 0;
+      if (pendingCnt > 0) { tb.textContent = pendingCnt; tb.classList.remove('hidden'); }
+      else tb.classList.add('hidden');
 
       // Filters
       document.querySelectorAll('[data-f]').forEach((b) => b.classList.toggle('active', b.dataset.f === state.filter));
       document.getElementById('search-clear').classList.toggle('hidden', !state.query);
 
-      // TAB 1: DEALS & SEARCH
+      // TAB 1: DEALS
       const terms = expandTerms(state.query);
       const applyFilter = (arr) => arr.filter((x) => {
         if (state.filter === 'lidl' && x.store !== 'lidl') return false;
@@ -854,7 +805,7 @@
         const shown = terms.length > 0 ? sortedDeals : sortedDeals.slice(0, 80);
         html += shown.map((d) => renderProdCard(d, true)).join('');
         if (!terms.length && sortedDeals.length > 80) {
-          html += `<p class="empty">Показано 80 из ${sortedDeals.length} акций — пользуйся поиском выше (RU или DE).</p>`;
+          html += `<p class="empty">Показано 80 из ${sortedDeals.length} акций — ищи любой продукт в поиске выше (RU или DE).</p>`;
         }
       } else if (terms.length > 0) {
         html += `<div class="section-head"><span>🔥 Сейчас по скидке</span><span>0</span></div>`;
@@ -876,295 +827,263 @@
         });
       });
 
-      // TAB 2: MY DISHES
-      const dishEl = document.getElementById('dishes-list');
-      if (state.dishes.length === 0) {
-        dishEl.innerHTML = `<div class="card"><p class="empty">Создай свои блюда кнопкой «+ Блюдо» — потом добавляй все ингредиенты в корзину одним тапом.</p></div>`;
-      } else {
-        dishEl.innerHTML = state.dishes.map((ds) => {
-          const sum = ds.ingredients.reduce((a, x) => a + Number(x.price || 0), 0);
-          return `<div class="card" style="gap:8px">
-            <div class="row-between">
-              <div style="min-width:0">
-                <div style="font-size:15px;font-weight:700">${esc(ds.name)}</div>
-                <div class="subtitle mono">${ds.ingredients.length} ингр.${sum > 0 ? ` · ~${eur(sum)}` : ''}</div>
-              </div>
-              <div style="display:flex;gap:6px;align-items:center">
-                <button type="button" data-dish-add="${ds.id}" class="btn-primary">+ В корзину</button>
-                <button type="button" data-dish-del="${ds.id}" class="del-btn">✕</button>
-              </div>
-            </div>
-            <div class="subtitle">${ds.ingredients.map((i) => `${esc(i.name)}${i.price > 0 ? ` (${eur(i.price)})` : ''}`).join(' · ')}</div>
-          </div>`;
-        }).join('');
-        dishEl.querySelectorAll('[data-dish-add]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const ds = state.dishes.find((x) => x.id === b.dataset.dishAdd);
-            if (!ds) return;
-            const arr = currentCollection();
-            let added = 0;
-            for (const ing of ds.ingredients) {
-              const key = `dish-${ing.name.toLowerCase()}`;
-              if (!arr.some((x) => x.key === key)) {
-                const entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, key, deName: ing.name, ruName: ds.name, price: Number(ing.price || 0), qty: 1, store: ing.store || 'other', isDeal: false };
-                if (state.trip) entry.status = 'pending';
-                arr.push(entry); added++;
-              }
-            }
-            if (state.trip) state.trip.planTotal = state.trip.items.reduce((a, x) => a + lineTotal(x), 0);
-            save(); render();
-            showToast(added > 0 ? `Добавлено: ${added} поз.` : 'Уже в корзине');
-          });
-        });
-        dishEl.querySelectorAll('[data-dish-del]').forEach((b) => {
-          b.addEventListener('click', () => { state.dishes = state.dishes.filter((x) => x.id !== b.dataset.dishDel); save(); render(); });
-        });
-      }
-      const qbEl = document.getElementById('quick-base-list');
-      qbEl.innerHTML = BASE_CATALOG.slice(0, 20).map((b) => renderProdCard(b, false)).join('');
-      qbEl.querySelectorAll('[data-pick]').forEach((card) => {
-        card.addEventListener('click', () => {
-          const obj = BASE_CATALOG.find((x) => x.id === card.dataset.pick);
+      // TAB 2 (CENTER): CART
+      const qcEl = document.getElementById('quick-chips');
+      qcEl.innerHTML = BASE_CATALOG.filter((b) => b.quick).map((b) => {
+        const on = inCartByKey(b.id);
+        return `<button type="button" class="quick-chip ${on ? 'on' : ''}" data-qchip="${b.id}">${on ? '✓ ' : '+ '}${b.quick}</button>`;
+      }).join('');
+      qcEl.querySelectorAll('[data-qchip]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const obj = BASE_CATALOG.find((x) => x.id === b.dataset.qchip);
           if (obj) toggleCatalogItem(obj, false);
         });
       });
+      renderCartItems(wb);
 
-      // TAB 3: CART -> READY -> ACTIVE WEEKLY PACK -> CHECKOUT -> HISTORY
-      renderCartTab(wb);
+      // TAB 3 (RIGHT): TRIP & HISTORY
+      renderTripTab(wb);
       renderHistory();
 
-      // Settings info
+      // Settings
       document.getElementById('set-me').value = s.me;
       document.getElementById('set-gf').value = s.gf;
       document.getElementById('set-weeks').value = s.weeksMode;
       document.getElementById('set-day').value = `${s.dayAcc}|${s.dayShort}`;
       document.querySelectorAll('.theme-pill').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.theme));
       document.getElementById('settings-deals-info').textContent =
-        `Авто-база: ${dealsPayload.weekLabel || '—'} · Обновлено: ${dealsPayload.updatedAt || 'локально'} · Действует: ${deals.length} (E center: ${deals.filter((d) => d.store === 'edeka').length}, Lidl: ${deals.filter((d) => d.store === 'lidl').length}). Обновляется автоматически каждое утро в 06:30.`;
+        `Авто-база: ${dealsPayload.weekLabel || '—'} · Обновлено: ${dealsPayload.updatedAt || 'локально'} · Действует: ${deals.length} (E center: ${deals.filter((d) => d.store === 'edeka').length}, Lidl: ${deals.filter((d) => d.store === 'lidl').length}). Обновляется само каждое утро в 06:30.`;
     }
 
-    function renderCartTab(wb) {
-      const stage = document.getElementById('cart-stage');
+    function renderCartItems(wb) {
+      const stage = document.getElementById('cart-items-stage');
       const s = state.settings;
+      const total = cartTotal();
+      const left = wb - total;
+      const lidlSum = state.cart.filter((i) => i.store === 'lidl').reduce((a, i) => a + lineTotal(i), 0);
+      const edekaSum = state.cart.filter((i) => i.store === 'edeka').reduce((a, i) => a + lineTotal(i), 0);
 
-      if (!state.trip) {
-        // MODE A: BUILDING THE CART
-        const total = cartTotal();
-        const left = wb - total;
-        const lidlSum = state.cart.filter((i) => i.store === 'lidl').reduce((a, i) => a + lineTotal(i), 0);
-        const edekaSum = state.cart.filter((i) => i.store === 'edeka').reduce((a, i) => a + lineTotal(i), 0);
-
-        let html = `<div class="card">
-          <div class="row-between" style="align-items:flex-start">
-            <div>
-              <div class="kpi-label">Итого по корзине</div>
-              <div class="hero-total mono ${left < 0 ? 'err' : ''}">${eur(total)}</div>
-            </div>
-            <div style="text-align:right">
-              <div class="kpi-label">Лимит недели</div>
-              <div class="kpi-val mono">${eur(wb)}</div>
-              <div class="kpi-label mono ${left < 0 ? 'err' : 'ok'}" style="font-weight:700">${left < 0 ? `перебор ${eur(Math.abs(left))}` : `запас ${eur(left)}`}</div>
-            </div>
+      let html = `<div class="card">
+        <div class="row-between" style="align-items:flex-start">
+          <div>
+            <div class="kpi-label">Итого по корзине</div>
+            <div class="hero-total mono ${left < 0 ? 'err' : ''}">${eur(total)}</div>
           </div>
-          <div class="kpi-grid">
-            <div><div class="kpi-label">Lidl</div><div class="kpi-val mono">${eur(lidlSum)}</div></div>
-            <div><div class="kpi-label">E center</div><div class="kpi-val mono">${eur(edekaSum)}</div></div>
-            <div style="text-align:right"><div class="kpi-label">Позиций</div><div class="kpi-val mono">${state.cart.length}</div></div>
+          <div style="text-align:right">
+            <div class="kpi-label">Лимит недели</div>
+            <div class="kpi-val mono">${eur(wb)}</div>
+            <div class="kpi-label mono ${left < 0 ? 'err' : 'ok'}" style="font-weight:700">${left < 0 ? `перебор ${eur(Math.abs(left))}` : `запас ${eur(left)}`}</div>
           </div>
-          <button id="lock-trip-btn" type="button" class="btn-primary btn-full" ${state.cart.length === 0 ? 'disabled style="opacity:0.45"' : ''}>
-            Готово — пакет на неделю (${s.dayShort})
-          </button>
-        </div>`;
+        </div>
+        <div class="kpi-grid">
+          <div><div class="kpi-label">Lidl</div><div class="kpi-val mono">${eur(lidlSum)}</div></div>
+          <div><div class="kpi-label">E center</div><div class="kpi-val mono">${eur(edekaSum)}</div></div>
+          <div style="text-align:right"><div class="kpi-label">Позиций</div><div class="kpi-val mono">${state.cart.length}</div></div>
+        </div>
+        <button id="lock-trip-btn" type="button" class="btn-primary btn-full" ${state.cart.length === 0 ? 'disabled style="opacity:0.45"' : ''}>
+          Готово — пакет на неделю (${s.dayShort})
+        </button>
+      </div>`;
 
-        if (state.cart.length === 0) {
-          html += `<div class="card"><p class="empty">Корзина пуста. Выбери товары галочкой во вкладке «Акции» или «Мои блюда» — потом нажми «Готово».</p></div>`;
-        } else {
-          ['lidl', 'edeka', 'other'].forEach((k) => {
-            const arr = state.cart.filter((i) => i.store === k);
-            if (!arr.length) return;
-            const sm = STORE_META[k];
-            html += `<div class="card" style="gap:4px">
-              <div class="row-between">
-                <span class="badge ${sm.badge}">${sm.label}</span>
-                <span class="mono kpi-label"><strong>${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}</strong></span>
-              </div>
-              ${arr.map((it) => `
-                <div class="cart-row">
-                  <div class="cart-main">
-                    <div class="cart-de">${esc(it.deName)}</div>
-                    ${it.ruName ? `<div class="cart-ru">${esc(it.ruName)}${it.isDeal ? ' · акция' : ''}</div>` : ''}
-                  </div>
-                  <div class="qty-box">
-                    <button type="button" class="qty-btn" data-qdec="${it.id}">−</button>
-                    <span class="qty-val mono">${it.qty || 1}</span>
-                    <button type="button" class="qty-btn" data-qinc="${it.id}">+</button>
-                  </div>
-                  <span class="mono" style="font-size:13px;font-weight:700;min-width:52px;text-align:right">${eur(lineTotal(it))}</span>
-                  <button type="button" class="del-btn" data-cdel="${it.id}">✕</button>
-                </div>`).join('')}
-            </div>`;
-          });
-        }
-        stage.innerHTML = html;
-
-        const lockBtn = document.getElementById('lock-trip-btn');
-        if (lockBtn) lockBtn.addEventListener('click', () => {
-          if (!state.cart.length) return;
-          const totalPlan = cartTotal();
-          state.trip = {
-            id: `trip-${Date.now()}`,
-            weekLabel: dealsPayload.weekLabel || 'Неделя',
-            createdAt: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }),
-            planTotal: Math.round(totalPlan * 100) / 100,
-            actualSpent: '',
-            items: state.cart.map((i) => ({ ...i, status: 'pending' })),
-          };
-          state.cart = [];
-          save(); render();
-          showToast('Пакет на неделю готов!');
-        });
-        stage.querySelectorAll('[data-qinc]').forEach((b) => b.addEventListener('click', () => {
-          const it = state.cart.find((x) => x.id === b.dataset.qinc); if (it) { it.qty = (it.qty || 1) + 1; save(); render(); }
-        }));
-        stage.querySelectorAll('[data-qdec]').forEach((b) => b.addEventListener('click', () => {
-          const it = state.cart.find((x) => x.id === b.dataset.qdec); if (!it) return;
-          if ((it.qty || 1) > 1) it.qty--; else state.cart = state.cart.filter((x) => x.id !== it.id);
-          save(); render();
-        }));
-        stage.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', () => {
-          state.cart = state.cart.filter((x) => x.id !== b.dataset.cdel); save(); render();
-        }));
+      if (state.cart.length === 0) {
+        html += `<div class="card"><p class="empty">Корзина пуста. Добавь любой продукт выше, нажми на быстрый чип или выбери скидки на первой вкладке.</p></div>`;
       } else {
-        // MODE B: ACTIVE WEEKLY PACK (IN THE STORE)
-        const t = state.trip;
-        const boughtItems = t.items.filter((i) => i.status === 'bought');
-        const missedItems = t.items.filter((i) => i.status === 'missed');
-        const boughtSum = boughtItems.reduce((a, i) => a + lineTotal(i), 0);
-        const actualNum = t.actualSpent !== '' && t.actualSpent != null ? Number(t.actualSpent) : null;
-        const diff = actualNum != null ? actualNum - t.planTotal : null;
-        const leftAfterTrip = actualNum != null ? wb - actualNum : wb - boughtSum;
-
-        let html = `<div class="card">
-          <div class="row-between" style="align-items:flex-start">
-            <div>
-              <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px">
-                <span class="badge badge-ok">Пакет на неделю</span>
-                <span class="kpi-label">${esc(t.createdAt)}</span>
-              </div>
-              <div class="hero-total mono">${eur(t.planTotal)}</div>
-              <div class="kpi-label">${esc(t.weekLabel)} · закуп в ${s.dayAcc}</div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
-              <button id="unlock-trip-btn" type="button" class="btn-chip">✎ Править</button>
-              <button id="copy-trip-btn" type="button" class="btn-chip">Скопировать</button>
-            </div>
-          </div>
-          <div class="kpi-grid">
-            <div><div class="kpi-label">Купил</div><div class="kpi-val mono ok">${boughtItems.length} / ${t.items.length}</div></div>
-            <div><div class="kpi-label">Не было</div><div class="kpi-val mono err">${missedItems.length}</div></div>
-            <div style="text-align:right"><div class="kpi-label">По списку</div><div class="kpi-val mono">${eur(boughtSum)}</div></div>
-          </div>
-        </div>`;
-
         ['lidl', 'edeka', 'other'].forEach((k) => {
-          const arr = t.items.filter((i) => i.store === k);
+          const arr = state.cart.filter((i) => i.store === k);
           if (!arr.length) return;
           const sm = STORE_META[k];
           html += `<div class="card" style="gap:4px">
             <div class="row-between">
-              <div style="display:flex;gap:6px;align-items:center">
-                <span class="badge ${sm.badge}">${sm.label}</span>
-                ${sm.map ? `<a href="${sm.map}" target="_blank" rel="noopener" class="muted" style="font-size:12px">📍 Карта</a>` : ''}
-              </div>
-              <span class="mono kpi-label">${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}</span>
+              <span class="badge ${sm.badge}">${sm.label}</span>
+              <span class="mono kpi-label"><strong>${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}</strong></span>
             </div>
-            ${arr.map((it) => {
-              const isBought = it.status === 'bought';
-              const isMissed = it.status === 'missed';
-              return `<div class="cart-row">
-                <button type="button" class="pick-chk ${isBought ? 'on' : (isMissed ? 'missed' : '')}" data-t-buy="${it.id}" aria-label="Купил">${isBought ? '✓' : (isMissed ? '✗' : '')}</button>
-                <div class="cart-main" data-t-buy="${it.id}" style="cursor:pointer">
-                  <div class="cart-de ${isBought ? 'bought' : (isMissed ? 'missed' : '')}">${esc(it.deName)}${(it.qty || 1) > 1 ? ` ×${it.qty}` : ''}</div>
-                  ${it.ruName ? `<div class="cart-ru">${esc(it.ruName)}${isMissed ? ' · не было / не купил' : ''}</div>` : (isMissed ? `<div class="cart-ru err">не было / не купил</div>` : '')}
+            ${arr.map((it) => `
+              <div class="cart-row">
+                <div class="cart-main">
+                  <div class="cart-de">${esc(it.deName)}</div>
+                  ${it.ruName ? `<div class="cart-ru">${esc(it.ruName)}${it.isDeal ? ' · акция' : ''}</div>` : ''}
                 </div>
-                <span class="mono" style="font-size:13px;font-weight:700">${eur(lineTotal(it))}</span>
-                <button type="button" class="btn-miss ${isMissed ? 'active' : ''}" data-t-miss="${it.id}">${isMissed ? 'Нет' : 'Не было'}</button>
-              </div>`;
-            }).join('')}
+                <div class="qty-box">
+                  <button type="button" class="qty-btn" data-qdec="${it.id}">−</button>
+                  <span class="qty-val mono">${it.qty || 1}</span>
+                  <button type="button" class="qty-btn" data-qinc="${it.id}">+</button>
+                </div>
+                <span class="mono" style="font-size:13px;font-weight:700;min-width:50px;text-align:right">${it.price > 0 ? eur(lineTotal(it)) : '—'}</span>
+                <button type="button" class="del-btn" data-cdel="${it.id}">✕</button>
+              </div>`).join('')}
           </div>`;
         });
-
-        // Checkout receipt card
-        html += `<div class="card">
-          <div style="font-size:15px;font-weight:700">После кассы — сколько потратил реально?</div>
-          <label class="field">Сумма по чеку (€)
-            <input id="actual-spent-input" type="number" inputmode="decimal" min="0" step="0.01" class="mono" placeholder="${boughtSum > 0 ? boughtSum.toFixed(2) : t.planTotal.toFixed(2)}" value="${esc(t.actualSpent)}" />
-          </label>
-          <div class="row-between" style="font-size:12px">
-            <span class="muted">От бюджета ${eur(wb)}: <strong class="mono ${leftAfterTrip < 0 ? 'err' : 'ok'}">${leftAfterTrip < 0 ? `перебор ${eur(Math.abs(leftAfterTrip))}` : `ост. ${eur(leftAfterTrip)}`}</strong></span>
-            ${diff != null ? `<span class="mono ${diff <= 0 ? 'ok' : 'warn'}" style="font-weight:700">${diff <= 0 ? `экономия ${eur(Math.abs(diff))}` : `+${eur(diff)} к плану`}</span>` : ''}
-          </div>
-          <button id="finish-trip-btn" type="button" class="btn-primary btn-full">Завершить закуп и сохранить в историю</button>
-        </div>`;
-
-        stage.innerHTML = html;
-
-        stage.querySelectorAll('[data-t-buy]').forEach((el) => el.addEventListener('click', () => {
-          const it = t.items.find((x) => x.id === el.dataset.tBuy);
-          if (!it) return;
-          it.status = it.status === 'bought' ? 'pending' : 'bought';
-          save(); render();
-        }));
-        stage.querySelectorAll('[data-t-miss]').forEach((el) => el.addEventListener('click', () => {
-          const it = t.items.find((x) => x.id === el.dataset.tMiss);
-          if (!it) return;
-          it.status = it.status === 'missed' ? 'pending' : 'missed';
-          save(); render();
-        }));
-        document.getElementById('actual-spent-input').addEventListener('input', (e) => {
-          t.actualSpent = e.target.value;
-          save();
-          // Re-render only budget numbers without stealing focus? Update on change or simple inline calc:
-        });
-        document.getElementById('actual-spent-input').addEventListener('change', () => render());
-
-        document.getElementById('unlock-trip-btn').addEventListener('click', () => {
-          state.cart = t.items.map(({ status, ...rest }) => rest);
-          state.trip = null;
-          save(); render();
-          showToast('Корзина открыта для правки');
-        });
-        document.getElementById('copy-trip-btn').addEventListener('click', async () => {
-          const makeSec = (k, title) => {
-            const arr = t.items.filter((i) => i.store === k && i.status !== 'missed');
-            if (!arr.length) return '';
-            return `${title} (~${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}):\n` +
-              arr.map((i) => `${i.status === 'bought' ? '☑' : '☐'} ${i.deName}${(i.qty || 1) > 1 ? ` ×${i.qty}` : ''}${i.ruName ? ` (${i.ruName})` : ''} — ${eur(lineTotal(i))}`).join('\n');
-          };
-          const text = `Пакет на неделю (${t.weekLabel})\n\n` +
-            [makeSec('lidl', 'Lidl (Bügstr. 80)'), makeSec('edeka', 'E center Sorge (Bamberger Str. 51)'), makeSec('other', 'Другое')].filter(Boolean).join('\n\n') +
-            `\n\nПлан: ~${eur(t.planTotal)}`;
-          try { await navigator.clipboard.writeText(text); showToast('Список скопирован'); } catch { showToast('Не удалось скопировать'); }
-        });
-        document.getElementById('finish-trip-btn').addEventListener('click', () => {
-          const bList = t.items.filter((i) => i.status === 'bought');
-          const mList = t.items.filter((i) => i.status !== 'bought');
-          const bTotal = bList.reduce((a, i) => a + lineTotal(i), 0);
-          const fact = t.actualSpent !== '' && t.actualSpent != null ? Number(t.actualSpent) : bTotal;
-          state.history.unshift({
-            id: `h-${Date.now()}`,
-            date: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }),
-            weekLabel: t.weekLabel,
-            planTotal: t.planTotal,
-            actualSpent: Math.round(fact * 100) / 100,
-            bought: bList.map((i) => ({ deName: i.deName, ruName: i.ruName, price: i.price, qty: i.qty || 1, store: i.store })),
-            missed: mList.map((i) => ({ deName: i.deName, ruName: i.ruName, price: i.price, qty: i.qty || 1, store: i.store })),
-          });
-          state.trip = null;
-          save(); render();
-          showToast(`Закуп сохранён: ${eur(fact)}`);
-        });
       }
+      stage.innerHTML = html;
+
+      const lockBtn = document.getElementById('lock-trip-btn');
+      if (lockBtn) lockBtn.addEventListener('click', () => {
+        if (!state.cart.length) return;
+        const planTotal = Math.round(cartTotal() * 100) / 100;
+        const items = state.cart.map((i) => ({ ...i, status: 'pending' }));
+        state.trip = {
+          id: `trip-${Date.now()}`,
+          weekLabel: dealsPayload.weekLabel || 'Неделя',
+          createdAt: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }),
+          planTotal,
+          actualSpent: '',
+          items,
+        };
+        state.cart = [];
+        state.nav = 'trip';
+        save(); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Пакет на неделю готов!');
+      });
+      stage.querySelectorAll('[data-qinc]').forEach((b) => b.addEventListener('click', () => {
+        const it = state.cart.find((x) => x.id === b.dataset.qinc); if (it) { it.qty = (it.qty || 1) + 1; save(); render(); }
+      }));
+      stage.querySelectorAll('[data-qdec]').forEach((b) => b.addEventListener('click', () => {
+        const it = state.cart.find((x) => x.id === b.dataset.qdec); if (!it) return;
+        if ((it.qty || 1) > 1) it.qty--; else state.cart = state.cart.filter((x) => x.id !== it.id);
+        save(); render();
+      }));
+      stage.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', () => {
+        state.cart = state.cart.filter((x) => x.id !== b.dataset.cdel); save(); render();
+      }));
+    }
+
+    function renderTripTab(wb) {
+      const stage = document.getElementById('trip-stage');
+      const s = state.settings;
+      if (!state.trip) {
+        stage.innerHTML = `<div class="card">
+          <div style="font-size:15px;font-weight:700">Активного пакета пока нет</div>
+          <p class="subtitle" style="margin:0">Собери товары во вкладке «Корзина» (или тапни скидки) и нажми «Готово — пакет на неделю».</p>
+          <button id="go-cart-btn" type="button" class="btn-primary btn-full">Открыть корзину</button>
+        </div>`;
+        document.getElementById('go-cart-btn').addEventListener('click', () => { state.nav = 'cart'; save(); render(); });
+        return;
+      }
+
+      const t = state.trip;
+      const boughtItems = t.items.filter((i) => i.status === 'bought');
+      const missedItems = t.items.filter((i) => i.status === 'missed');
+      const boughtSum = boughtItems.reduce((a, i) => a + lineTotal(i), 0);
+      const actualNum = t.actualSpent !== '' && t.actualSpent != null ? Number(t.actualSpent) : null;
+      const diff = actualNum != null ? actualNum - t.planTotal : null;
+      const leftAfterTrip = actualNum != null ? wb - actualNum : wb - boughtSum;
+
+      let html = `<div class="card">
+        <div class="row-between" style="align-items:flex-start">
+          <div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px">
+              <span class="badge badge-ok">Пакет на неделю</span>
+              <span class="kpi-label">${esc(t.createdAt)}</span>
+            </div>
+            <div class="hero-total mono">${eur(t.planTotal)}</div>
+            <div class="kpi-label">${esc(t.weekLabel)} · закуп в ${s.dayAcc}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+            <button id="unlock-trip-btn" type="button" class="btn-chip">✎ Править</button>
+            <button id="copy-trip-btn" type="button" class="btn-chip">Скопировать</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div><div class="kpi-label">Купил</div><div class="kpi-val mono ok">${boughtItems.length} / ${t.items.length}</div></div>
+          <div><div class="kpi-label">Не было</div><div class="kpi-val mono err">${missedItems.length}</div></div>
+          <div style="text-align:right"><div class="kpi-label">По списку</div><div class="kpi-val mono">${eur(boughtSum)}</div></div>
+        </div>
+      </div>`;
+
+      ['lidl', 'edeka', 'other'].forEach((k) => {
+        const arr = t.items.filter((i) => i.store === k);
+        if (!arr.length) return;
+        const sm = STORE_META[k];
+        html += `<div class="card" style="gap:4px">
+          <div class="row-between">
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="badge ${sm.badge}">${sm.label}</span>
+              ${sm.map ? `<a href="${sm.map}" target="_blank" rel="noopener" class="muted" style="font-size:12px">📍 Карта</a>` : ''}
+            </div>
+            <span class="mono kpi-label">${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}</span>
+          </div>
+          ${arr.map((it) => {
+            const isBought = it.status === 'bought';
+            const isMissed = it.status === 'missed';
+            return `<div class="cart-row">
+              <button type="button" class="pick-chk ${isBought ? 'on' : (isMissed ? 'missed' : '')}" data-t-buy="${it.id}">${isBought ? '✓' : (isMissed ? '✗' : '')}</button>
+              <div class="cart-main" data-t-buy="${it.id}" style="cursor:pointer">
+                <div class="cart-de ${isBought ? 'bought' : (isMissed ? 'missed' : '')}">${esc(it.deName)}${(it.qty || 1) > 1 ? ` ×${it.qty}` : ''}</div>
+                ${it.ruName ? `<div class="cart-ru">${esc(it.ruName)}${isMissed ? ' · не было / не купил' : ''}</div>` : (isMissed ? `<div class="cart-ru err">не было / не купил</div>` : '')}
+              </div>
+              <span class="mono" style="font-size:13px;font-weight:700">${it.price > 0 ? eur(lineTotal(it)) : '—'}</span>
+              <button type="button" class="btn-miss ${isMissed ? 'active' : ''}" data-t-miss="${it.id}">${isMissed ? 'Нет' : 'Не было'}</button>
+            </div>`;
+          }).join('')}
+        </div>`;
+      });
+
+      html += `<div class="card">
+        <div style="font-size:15px;font-weight:700">После кассы — сколько потратил реально?</div>
+        <label class="field">Сумма по чеку (€)
+          <input id="actual-spent-input" type="number" inputmode="decimal" min="0" step="0.01" class="mono" placeholder="${boughtSum > 0 ? boughtSum.toFixed(2) : t.planTotal.toFixed(2)}" value="${esc(t.actualSpent)}" />
+        </label>
+        <div class="row-between" style="font-size:12px">
+          <span class="muted">От бюджета ${eur(wb)}: <strong class="mono ${leftAfterTrip < 0 ? 'err' : 'ok'}">${leftAfterTrip < 0 ? `перебор ${eur(Math.abs(leftAfterTrip))}` : `ост. ${eur(leftAfterTrip)}`}</strong></span>
+          ${diff != null ? `<span class="mono ${diff <= 0 ? 'ok' : 'warn'}" style="font-weight:700">${diff <= 0 ? `экономия ${eur(Math.abs(diff))}` : `+${eur(diff)} к плану`}</span>` : ''}
+        </div>
+        <button id="finish-trip-btn" type="button" class="btn-primary btn-full">Завершить закуп и сохранить в историю</button>
+      </div>`;
+
+      stage.innerHTML = html;
+
+      stage.querySelectorAll('[data-t-buy]').forEach((el) => el.addEventListener('click', () => {
+        const it = t.items.find((x) => x.id === el.dataset.tBuy);
+        if (!it) return;
+        it.status = it.status === 'bought' ? 'pending' : 'bought';
+        save(); render();
+      }));
+      stage.querySelectorAll('[data-t-miss]').forEach((el) => el.addEventListener('click', () => {
+        const it = t.items.find((x) => x.id === el.dataset.tMiss);
+        if (!it) return;
+        it.status = it.status === 'missed' ? 'pending' : 'missed';
+        save(); render();
+      }));
+      document.getElementById('actual-spent-input').addEventListener('input', (e) => { t.actualSpent = e.target.value; save(); });
+      document.getElementById('actual-spent-input').addEventListener('change', () => render());
+      document.getElementById('unlock-trip-btn').addEventListener('click', () => {
+        state.cart = [...state.cart, ...t.items.map(({ status, ...rest }) => rest)];
+        state.trip = null;
+        state.nav = 'cart';
+        save(); render();
+        showToast('Пакет перенесён в корзину');
+      });
+      document.getElementById('copy-trip-btn').addEventListener('click', async () => {
+        const makeSec = (k, title) => {
+          const arr = t.items.filter((i) => i.store === k && i.status !== 'missed');
+          if (!arr.length) return '';
+          return `${title} (~${eur(arr.reduce((a, i) => a + lineTotal(i), 0))}):\n` +
+            arr.map((i) => `${i.status === 'bought' ? '☑' : '☐'} ${i.deName}${(i.qty || 1) > 1 ? ` ×${i.qty}` : ''}${i.ruName ? ` (${i.ruName})` : ''} — ${eur(lineTotal(i))}`).join('\n');
+        };
+        const text = `Пакет на неделю (${t.weekLabel})\n\n` +
+          [makeSec('lidl', 'Lidl (Bügstr. 80)'), makeSec('edeka', 'E center Sorge (Bamberger Str. 51)'), makeSec('other', 'Другое')].filter(Boolean).join('\n\n') +
+          `\n\nПлан: ~${eur(t.planTotal)}`;
+        try { await navigator.clipboard.writeText(text); showToast('Список скопирован'); } catch { showToast('Не удалось скопировать'); }
+      });
+      document.getElementById('finish-trip-btn').addEventListener('click', () => {
+        const bList = t.items.filter((i) => i.status === 'bought');
+        const mList = t.items.filter((i) => i.status !== 'bought');
+        const bTotal = bList.reduce((a, i) => a + lineTotal(i), 0);
+        const fact = t.actualSpent !== '' && t.actualSpent != null ? Number(t.actualSpent) : bTotal;
+        state.history.unshift({
+          id: `h-${Date.now()}`,
+          date: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }),
+          weekLabel: t.weekLabel,
+          planTotal: t.planTotal,
+          actualSpent: Math.round(fact * 100) / 100,
+          bought: bList.map((i) => ({ deName: i.deName, ruName: i.ruName, price: i.price, qty: i.qty || 1, store: i.store })),
+          missed: mList.map((i) => ({ deName: i.deName, ruName: i.ruName, price: i.price, qty: i.qty || 1, store: i.store })),
+        });
+        state.trip = null;
+        save(); render();
+        showToast(`Закуп сохранён: ${eur(fact)}`);
+      });
     }
 
     function renderHistory() {
@@ -1190,7 +1109,7 @@
             ${h.missed.length ? `<div><strong class="err">✗ Не купил (${h.missed.length}):</strong> ${h.missed.map((i) => esc(i.deName)).join(', ')}</div>` : ''}
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
               ${h.missed.length ? `<button type="button" class="btn-chip" data-readd="${h.id}">↻ Вернуть некупленные в корзину</button>` : ''}
-              <button type="button" class="del-btn" data-hdel="${h.id}" title="Удалить запись">✕</button>
+              <button type="button" class="del-btn" data-hdel="${h.id}" title="Удалить">✕</button>
             </div>
           </div>` : ''}
         </div>`;
@@ -1207,13 +1126,12 @@
       el.querySelectorAll('[data-readd]').forEach((b) => b.addEventListener('click', () => {
         const h = state.history.find((x) => x.id === b.dataset.readd);
         if (!h) return;
-        const arr = currentCollection();
         h.missed.forEach((m) => {
-          arr.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, key: `re-${m.deName.toLowerCase()}`, ...m, isDeal: false, ...(state.trip ? { status: 'pending' } : {}) });
+          state.cart.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, key: `re-${m.deName.toLowerCase()}`, ...m, isDeal: false });
         });
-        if (state.trip) state.trip.planTotal = state.trip.items.reduce((a, x) => a + lineTotal(x), 0);
+        state.nav = 'cart';
         save(); render();
-        showToast(`Возвращено в корзину: ${h.missed.length}`);
+        showToast(`В корзине: +${h.missed.length}`);
       }));
     }
 
@@ -1232,7 +1150,7 @@
       }
     }
 
-    // Global events
+    // Events
     document.getElementById('budget-strip').addEventListener('click', () => { state.nav = 'cart'; save(); render(); });
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => { state.nav = b.dataset.nav; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
     document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { state.filter = b.dataset.f; save(); render(); }));
@@ -1240,33 +1158,34 @@
     searchInput.addEventListener('input', (e) => { state.query = e.target.value; render(); });
     document.getElementById('search-clear').addEventListener('click', () => { state.query = ''; searchInput.value = ''; render(); searchInput.focus(); });
 
+    // Inline add ANY product inside center Cart tab
+    document.getElementById('inline-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ia-name').value.trim();
+      if (!name) return;
+      const store = document.getElementById('ia-store').value;
+      const price = Math.max(0, Math.round(Number(document.getElementById('ia-price').value || 0) * 100) / 100);
+      state.cart.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        key: `custom-${Date.now()}`,
+        deName: name,
+        ruName: '',
+        price,
+        qty: 1,
+        store,
+        isDeal: false,
+      });
+      document.getElementById('ia-name').value = '';
+      document.getElementById('ia-price').value = '';
+      save(); render();
+      showToast('Добавлено в корзину');
+    });
+
     // Modals
     const openM = (id) => document.getElementById(id).classList.remove('hidden');
     const closeM = (id) => document.getElementById(id).classList.add('hidden');
-    ['item-backdrop', 'deal-backdrop', 'dish-backdrop', 'settings-backdrop'].forEach((id) => {
+    ['deal-backdrop', 'settings-backdrop'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) closeM(id); });
-    });
-
-    document.getElementById('open-add-item-btn').addEventListener('click', () => { openM('item-backdrop'); setTimeout(() => document.getElementById('it-de').focus(), 40); });
-    document.getElementById('item-close').addEventListener('click', () => closeM('item-backdrop'));
-    document.getElementById('item-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const arr = currentCollection();
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        key: `custom-${Date.now()}`,
-        deName: document.getElementById('it-de').value.trim(),
-        ruName: document.getElementById('it-ru').value.trim(),
-        price: Math.max(0, Math.round(Number(document.getElementById('it-price').value || 0) * 100) / 100),
-        qty: 1,
-        store: document.getElementById('it-store').value,
-        isDeal: false,
-      };
-      if (state.trip) entry.status = 'pending';
-      arr.push(entry);
-      if (state.trip) state.trip.planTotal = state.trip.items.reduce((a, x) => a + lineTotal(x), 0);
-      save(); e.target.reset(); closeM('item-backdrop'); render();
-      showToast('Добавлено в корзину');
     });
 
     document.getElementById('open-custom-deal-btn').addEventListener('click', () => {
@@ -1284,22 +1203,6 @@
       });
       save(); e.target.reset(); closeM('deal-backdrop'); render();
       showToast('Акция добавлена');
-    });
-
-    document.getElementById('open-dish-btn').addEventListener('click', () => { openM('dish-backdrop'); setTimeout(() => document.getElementById('ds-name').focus(), 40); });
-    document.getElementById('dish-close').addEventListener('click', () => closeM('dish-backdrop'));
-    document.getElementById('dish-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('ds-name').value.trim();
-      const ingredients = document.getElementById('ds-ings').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
-        const p = line.split(';').map((x) => x.trim());
-        const st = (p[2] || '').toLowerCase();
-        return { name: p[0], price: Number((p[1] || '0').replace(',', '.')) || 0, store: st.includes('edeka') ? 'edeka' : (st.includes('lidl') ? 'lidl' : 'other') };
-      });
-      if (!name || !ingredients.length) return;
-      state.dishes.unshift({ id: `dish-${Date.now()}`, name, ingredients });
-      save(); e.target.reset(); closeM('dish-backdrop'); render();
-      showToast('Блюдо сохранено');
     });
 
     document.getElementById('open-settings-btn').addEventListener('click', () => openM('settings-backdrop'));
