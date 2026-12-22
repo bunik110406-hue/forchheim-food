@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Наша кухня" />
+  <meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1410" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Наша кухня · Форхайм</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --card-glass: rgba(255, 255, 255, 0.88);
+      --secondary: #e9efeb;
+      --border: rgba(15, 35, 24, 0.09);
+      --fg: #102018;
+      --muted: #5a6f63;
+      --primary: #15803d;
+      --primary-fg: #ffffff;
+      --accent: #ea580c;
+      --lidl: #1d4ed8;
+      --lidl-bg: rgba(29, 78, 216, 0.11);
+      --edeka: #b45309;
+      --edeka-bg: rgba(217, 119, 6, 0.13);
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #dc2626;
+      --shadow: 0 2px 12px rgba(16, 32, 24, 0.06);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1410;
+        --card: #13201a;
+        --card-glass: rgba(19, 32, 26, 0.86);
+        --secondary: #1c2e25;
+        --border: rgba(226, 244, 234, 0.1);
+        --fg: #ecfdf3;
+        --muted: #8aa596;
+        --primary: #22c55e;
+        --primary-fg: #052e16;
+        --accent: #fb923c;
+        --lidl: #60a5fa;
+        --lidl-bg: rgba(96, 165, 250, 0.16);
+        --edeka: #fbbf24;
+        --edeka-bg: rgba(251, 191, 36, 0.16);
+        --ok: #4ade80;
+        --warn: #fbbf24;
+        --err: #f87171;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1410;
+      --card: #13201a;
+      --card-glass: rgba(19, 32, 26, 0.86);
+      --secondary: #1c2e25;
+      --border: rgba(226, 244, 234, 0.1);
+      --fg: #ecfdf3;
+      --muted: #8aa596;
+      --primary: #22c55e;
+      --primary-fg: #052e16;
+      --accent: #fb923c;
+      --lidl: #60a5fa;
+      --lidl-bg: rgba(96, 165, 250, 0.16);
+      --edeka: #fbbf24;
+      --edeka-bg: rgba(251, 191, 36, 0.16);
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 14px) 15px calc(env(safe-area-inset-bottom) + 92px);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .muted { color: var(--muted); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .err { color: var(--err); }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    button, a.btn-link {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active, a.btn-link:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 9px 13px;
+      border-radius: 12px;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 11px;
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-full { width: 100%; padding: 12px; font-size: 14px; border-radius: 14px; }
+    .btn-danger {
+      background: transparent;
+      color: var(--err);
+      border: 1px solid var(--err);
+      padding: 10px 12px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .btn-chip {
+      background: var(--secondary);
+      color: var(--fg);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-chip.added { background: rgba(34, 197, 94, 0.16); color: var(--ok); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+    .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .hero-val { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-track.thin { height: 7px; }
+    .bar-seg { height: 100%; transition: width 0.2s ease; }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Store badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .badge-lidl { background: var(--lidl-bg); color: var(--lidl); }
+    .badge-edeka { background: var(--edeka-bg); color: var(--edeka); }
+    .badge-deal { background: rgba(234, 88, 12, 0.14); color: var(--accent); }
+    .badge-open { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
+    .badge-closed { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+
+    /* Store card */
+    .store-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .store-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .store-name { font-weight: 700; font-size: 14px; }
+    .store-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-link {
+      background: var(--secondary);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Deal cards */
+    .deal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+    .deal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .deal-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .deal-de { font-size: 12px; color: var(--muted); }
+    .deal-price { font-size: 17px; font-weight: 800; white-space: nowrap; }
+    .deal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .deal-tip { font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* Day meal cards */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow);
+    }
+    .day-card.today { border-color: var(--primary); }
+    .meal-row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; font-size: 13px; align-items: start; }
+    .meal-lbl { font-size: 12px; font-weight: 600; color: var(--muted); padding-top: 1px; }
+
+    /* Shopping list */
+    .shop-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+    }
+    .shop-row:first-of-type { border-top: none; padding-top: 2px; }
+    .shop-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-fg);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .chk-box.checked { background: var(--primary); border-color: var(--primary); }
+    .shop-name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shop-name.checked { text-decoration: line-through; color: var(--muted); }
+    .shop-sub { font-size: 12px; color: var(--muted); }
+    .del-btn {
+      background: var(--secondary);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tabs-view { display: flex; flex-direction: column; gap: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .empty { font-size: 12px; color: var(--muted); text-align: center; padding: 14px 4px; margin: 0; }
+    .note-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--secondary);
+      border-radius: 13px;
+      padding: 10px 12px;
+      line-height: 1.4;
+    }
+
+    /* Bottom nav */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(env(safe-area-inset-bottom) + 8px);
+      z-index: 30;
+    }
+    .nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .nav-btn.active { color: var(--primary); font-weight: 700; background: var(--secondary); }
+    .nav-btn svg { width: 21px; height: 21px; }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 560px) {
+      .backdrop { align-items: center; padding: 16px; }
+      .sheet { border-radius: 22px !important; border: 1px solid var(--border); }
+    }
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px calc(env(safe-area-inset-bottom) + 20px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .theme-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .theme-pill {
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .theme-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--fg);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1 class="title">Наша кухня</h1>
+        <p id="header-sub" class="subtitle">Форхайм · 360 €/мес на двоих</p>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button id="open-add-item-btn" type="button" class="btn-primary">+ Товар</button>
+        <button id="open-settings-btn" type="button" class="btn-icon" aria-label="Настройки">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW TAB -->
+    <main id="view-home" class="tabs-view">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="kpi-label">Осталось в бюджете недели</div>
+            <div id="hero-left" class="hero-val mono">83 €</div>
+          </div>
+          <div style="text-align:right">
+            <div class="kpi-label">Лимит недели</div>
+            <div id="hero-week-budget" class="kpi-val mono">83 €</div>
+            <div id="hero-split" class="kpi-label mono">180 + 180 €</div>
+          </div>
+        </div>
+
+        <div class="bar-track">
+          <div id="hero-bought-bar" class="bar-seg" style="width:0%;background:var(--primary)"></div>
+          <div id="hero-plan-bar" class="bar-seg" style="width:0%;background:var(--accent)"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div>
+            <div class="kpi-label">Куплено</div>
+            <div id="kpi-bought" class="kpi-val mono ok">0 €</div>
+          </div>
+          <div>
+            <div class="kpi-label">В списке</div>
+            <div id="kpi-planned" class="kpi-val mono">0 €</div>
+          </div>
+          <div style="text-align:right">
+            <div class="kpi-label">В день / 2 чел</div>
+            <div id="kpi-daily" class="kpi-val mono">11.9 €</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's meal -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Сегодня в меню · <span id="today-day-lbl"></span></h2>
+            <p id="today-cost-lbl" class="card-sub">~10.8 € на двоих</p>
+          </div>
+          <button id="go-menu-btn" type="button" class="btn-chip">Всё меню →</button>
+        </div>
+        <div id="today-meals" style="display:flex;flex-direction:column;gap:6px"></div>
+      </section>
+
+      <!-- Deal spotlight -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Акция дня для рациона</h2>
+            <p id="spotlight-week" class="card-sub">KW 52 · 21–26.12.2026</p>
+          </div>
+          <button id="go-deals-btn" type="button" class="btn-chip">Все акции →</button>
+        </div>
+        <div id="spotlight-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+
+      <!-- Forchheim stores -->
+      <section class="card">
+        <h2 class="card-title">Ваши магазины в Форхайме</h2>
+        <div id="stores-list" style="display:flex;flex-direction:column;gap:10px"></div>
+      </section>
+    </main>
+
+    <!-- DEALS TAB -->
+    <main id="view-deals" class="tabs-view hidden">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Акции недели</h2>
+            <p id="deals-week-lbl" class="card-sub">KW 52 · 21–26.12.2026</p>
+          </div>
+          <button id="open-custom-deal-btn" type="button" class="btn-secondary">+ Своя скидка</button>
+        </div>
+        <div class="pills" id="deal-filters">
+          <button type="button" data-df="all" class="pill active">Все</button>
+          <button type="button" data-df="top" class="pill">Топ в рацион</button>
+          <button type="button" data-df="lidl" class="pill">Lidl</button>
+          <button type="button" data-df="edeka" class="pill">E center</button>
+        </div>
+        <div class="store-links">
+          <a class="btn-link" href="https://www.lidl.de/c/online-prospekte/s10005610" target="_blank" rel="noopener">📘 Проспект Lidl</a>
+          <a class="btn-link" href="https://www.edeka.de/maerkte/022757/" target="_blank" rel="noopener">📙 E center Sorge</a>
+          <a class="btn-link" href="https://www.kaufda.de/Filialen/Forchheim-Oberfr/E-center-Sorge-Steffen-Bamberger-Strasse-E-center/v-f92637840" target="_blank" rel="noopener">🔎 kaufDA Форхайм</a>
+        </div>
+        <p id="deals-source-note" class="note-box" style="margin:0"></p>
+      </section>
+
+      <div id="deals-list" style="display:flex;flex-direction:column;gap:10px"></div>
+    </main>
+
+    <!-- MENU TAB -->
+    <main id="view-menu" class="tabs-view hidden">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Меню на 7 дней (на двоих)</h2>
+            <p id="menu-total-lbl" class="card-sub">Сбалансированное · в рамках 83 €/нед</p>
+          </div>
+        </div>
+        <div class="pills" id="menu-mode-pills">
+          <button type="button" data-mm="promo" class="pill active">Из акций KW 52 (~76 €)</button>
+          <button type="button" data-mm="base" class="pill">Базовое (~79 €)</button>
+        </div>
+        <button id="load-full-basket-btn" type="button" class="btn-primary btn-full">Закинуть всю неделю в список покупок</button>
+      </section>
+
+      <div id="menu-days-list" style="display:flex;flex-direction:column;gap:10px"></div>
+    </main>
+
+    <!-- SHOPPING LIST TAB -->
+    <main id="view-list" class="tabs-view hidden">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Список покупок</h2>
+            <p id="list-summary-lbl" class="card-sub">0 товаров · 0 €</p>
+          </div>
+          <button id="copy-list-btn" type="button" class="btn-secondary">Скопировать</button>
+        </div>
+        <div class="bar-track thin">
+          <div id="list-bought-bar" class="bar-seg" style="width:0%;background:var(--primary)"></div>
+          <div id="list-plan-bar" class="bar-seg" style="width:0%;background:var(--accent)"></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="list-load-week-btn" type="button" class="btn-chip">Заполнить на неделю (~76 €)</button>
+          <button id="list-clear-checked-btn" type="button" class="btn-chip">Убрать купленные</button>
+        </div>
+      </section>
+
+      <div id="shop-groups" style="display:flex;flex-direction:column;gap:10px"></div>
+    </main>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button type="button" data-nav="home" class="nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Обзор</span>
+      </button>
+      <button type="button" data-nav="deals" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        <span>Акции</span>
+      </button>
+      <button type="button" data-nav="menu" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Меню</span>
+      </button>
+      <button type="button" data-nav="list" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Список</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add Item Modal -->
+  <div id="item-backdrop" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Добавить товар в список</h3>
+        <button id="item-close" type="button" class="btn-chip">Закрыть</button>
+      </div>
+      <form id="item-form" style="display:flex;flex-direction:column;gap:11px">
+        <label class="field">Что купить
+          <input id="it-name" type="text" required placeholder="Например: молоко 2 л" />
+        </label>
+        <div class="form-grid">
+          <label class="field">Примерная цена (€)
+            <input id="it-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="2.18" class="mono" />
+          </label>
+          <label class="field">Магазин
+            <select id="it-store">
+              <option value="lidl">Lidl (Bügstr. 80)</option>
+              <option value="edeka">E center Sorge</option>
+              <option value="other">Любой</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Custom Deal Modal -->
+  <div id="deal-backdrop" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Добавить свою скидку</h3>
+        <button id="deal-close" type="button" class="btn-chip">Закрыть</button>
+      </div>
+      <form id="deal-form" style="display:flex;flex-direction:column;gap:11px">
+        <label class="field">Название продукта
+          <input id="dl-title" type="text" required placeholder="Например: лосось филе 250 г" />
+        </label>
+        <div class="form-grid">
+          <label class="field">Цена по акции (€)
+            <input id="dl-price" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="3.99" class="mono" />
+          </label>
+          <label class="field">Магазин
+            <select id="dl-store">
+              <option value="lidl">Lidl</option>
+              <option value="edeka">E center Sorge</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Идея блюда (необязательно)
+          <input id="dl-tip" type="text" placeholder="Например: с рисом на ужин" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Сохранить скидку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-backdrop" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Настройки</h3>
+        <button id="settings-close" type="button" class="btn-chip">Закрыть</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">Твой вклад / мес (€)
+          <input id="set-me" type="number" min="0" step="5" class="mono" />
+        </label>
+        <label class="field">Вклад девушки (€)
+          <input id="set-gf" type="number" min="0" step="5" class="mono" />
+        </label>
+      </div>
+      <label class="field">Как делить месяц
+        <select id="set-weeks">
+          <option value="4.33">4,33 нед (с запасом до конца мес.)</option>
+          <option value="4">4 закупки ровно</option>
+        </select>
+      </label>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px">Тема оформления</div>
+        <div class="theme-pills">
+          <button type="button" data-theme="auto" class="theme-pill">Авто</button>
+          <button type="button" data-theme="light" class="theme-pill">Светлая</button>
+          <button type="button" data-theme="dark" class="theme-pill">Тёмная</button>
+        </div>
+      </div>
+      <button id="reset-btn" type="button" class="btn-danger">Сбросить список и настройки</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORE_KEY = 'forchheim_food_pwa_v1';
+
+    const STORES = [
+      {
+        id: 'lidl',
+        name: 'Lidl',
+        addr: 'Bügstraße 80, 91301 Forchheim',
+        hours: 'Пн–Сб 07:00–20:00 · Вс выходной',
+        map: 'https://www.google.com/maps/search/?api=1&query=Lidl+B%C3%BCgstra%C3%9Fe+80+91301+Forchheim',
+        site: 'https://www.lidl.de/s/de-DE/filialen/forchheim/buegstr-80/',
+        badge: 'badge-lidl',
+        note: 'Дешевле для базы: крупы, яйца, молоко, фарш и акции Lidl Plus.'
+      },
+      {
+        id: 'edeka',
+        name: 'E center Sorge',
+        addr: 'Bamberger Str. 51, 91301 Forchheim (рядом с dm и KiK)',
+        hours: 'Пн–Сб 07:00–20:00 · Вс выходной',
+        map: 'https://www.google.com/maps/search/?api=1&query=E+center+Sorge+Bamberger+Stra%C3%9Fe+51+91301+Forchheim',
+        site: 'https://www.edeka.de/maerkte/022757/',
+        badge: 'badge-edeka',
+        note: 'Хорошие акции на овощи, курицу, зелень и свежую выпечку. 25.12 закрыт.'
+      }
+    ];
+
+    const FALLBACK_DEALS = {
+      updatedAt: '2026-12-22',
+      weekLabel: 'KW 52 · 21–26.12.2026',
+      sourceNote: 'Акции из проспектов KW 52 (kaufDA / Lidl / EDEKA). Цены и наличие в конкретном филиале в Форхайме могут слегка отличаться.',
+      deals: [
+        { id: 'lidl-thighs', store: 'lidl', title: 'Куриные бёдра', deName: 'Hähnchenoberkeulen', size: '600 г', price: 2.22, perKg: '3,70 €/кг', badge: 'Lidl Plus', top: true, mealIdea: 'Запечь в духовке с картошкой и морковью — хватит на 2 ужина.' },
+        { id: 'lidl-hack-15', store: 'lidl', title: 'Фарш смешанный', deName: 'Hackfleisch gemischt', size: '1,5 кг', price: 7.49, perKg: '4,99 €/кг', badge: 'Выгодно', top: true, mealIdea: 'Разделить на 3 части: болоньезе, котлеты и тушёная картошка (4–5 приёмов пищи!).' },
+        { id: 'lidl-chicken-breast', store: 'lidl', title: 'Куриное филе', deName: 'Hähnchenbrustfilets', size: '600 г', price: 4.99, perKg: '8,32 €/кг', badge: 'Хит', top: true, mealIdea: 'Сливочная паста с курицей или рис с овощами.' },
+        { id: 'edeka-legs', store: 'edeka', title: 'Куриные окорочка', deName: 'Bauerngut Hähnchenschenkel', size: '1 кг', price: 4.44, perKg: '4,44 €/кг', badge: 'Суперцена', top: true, mealIdea: 'Запечь целиком с картофелем — ужин на 2 дня.' },
+        { id: 'edeka-tomatoes', store: 'edeka', title: 'Мини-помидоры сливка (3 шт.)', deName: 'Mini-Pflaumentomaten', size: '3 × 250 г', price: 3.00, perKg: '4,00 €/кг', badge: '3 за 3 €', top: true, mealIdea: 'Салаты, шакшука с яйцами и томатный соус к пасте.' }
+      ]
+    };
+
+    const WEEKLY_BASKET = [
+      { name: 'Фарш смешанный, 1,5 кг (акция)', price: 7.49, store: 'lidl' },
+      { name: 'Куриные бёдра, 600 г (Lidl Plus)', price: 2.22, store: 'lidl' },
+      { name: 'Куриное филе, 600 г (акция)', price: 4.99, store: 'lidl' },
+      { name: 'Яйца, 20 шт (2 уп.)', price: 4.58, store: 'lidl' },
+      { name: 'Молоко 1,5%, 2 л', price: 2.18, store: 'lidl' },
+      { name: 'Овсянка (Haferflocken), 500 г', price: 0.79, store: 'lidl' },
+      { name: 'Макароны, 2 × 500 г', price: 1.78, store: 'lidl' },
+      { name: 'Рис, 1 кг', price: 1.99, store: 'lidl' },
+      { name: 'Картофель, 2,5 кг', price: 2.49, store: 'lidl' },
+      { name: 'Лук 1 кг + морковь 1 кг', price: 2.28, store: 'lidl' },
+      { name: 'Масло подсолнечное, 1 л', price: 1.79, store: 'lidl' },
+      { name: 'Творог Magerquark, 2 × 500 г', price: 2.78, store: 'lidl' },
+      { name: 'Йогурт натуральный, 1 кг', price: 1.69, store: 'lidl' },
+      { name: 'Сыр Gouda нарезка, 400 г', price: 3.19, store: 'lidl' },
+      { name: 'Сыр Raclette Milbona, 400 г', price: 3.49, store: 'lidl' },
+      { name: 'Хлеб / багет (2 шт.)', price: 2.40, store: 'lidl' },
+      { name: 'Бананы 1,2 кг + яблоки 1,2 кг', price: 4.20, store: 'lidl' },
+      { name: 'Томаты в собств. соку (2 б.)', price: 1.78, store: 'lidl' },
+      { name: 'Кукуруза Freshona + фасоль (2 б.)', price: 1.58, store: 'lidl' },
+      { name: 'Сливки для соуса (2 шт.)', price: 1.98, store: 'lidl' },
+      { name: 'Сливочное масло, 250 г', price: 2.29, store: 'lidl' },
+      { name: 'Куриные окорочка, 1 кг (акция)', price: 4.44, store: 'edeka' },
+      { name: 'Мини-помидоры (3 за 3 €)', price: 3.00, store: 'edeka' },
+      { name: 'EDEKA Bio Buttergemüse, 2×300 г', price: 2.58, store: 'edeka' },
+      { name: 'Суповой набор Suppengrün, 500 г', price: 1.49, store: 'edeka' },
+      { name: 'Салат микс (App-Preis)', price: 0.88, store: 'edeka' },
+      { name: 'Зелёный лук (пучок)', price: 0.49, store: 'edeka' },
+      { name: 'Ореховый багет, 330 г', price: 1.11, store: 'edeka' },
+      { name: 'Огурец + перец сладкий', price: 2.50, store: 'edeka' },
+      { name: 'Крокеты McCain, 500 г (акция)', price: 1.49, store: 'edeka' },
+    ];
+
+    const MENUS = {
+      promo: {
+        label: 'Из акций KW 52 (~76 € / нед на двоих)',
+        days: [
+          {
+            day: 'Пн', full: 'Понедельник', cost: 10.6,
+            b: 'Овсянка на молоке с бананом и яблоком',
+            l: 'Паста болоньезе (из 1/3 фарша Lidl + томаты в банке)',
+            d: 'Запечённые куриные бёдра (Lidl Plus) с картошкой и салатом',
+            items: [
+              { name: 'Овсянка 500 г + бананы', price: 2.50, store: 'lidl' },
+              { name: 'Фарш (на 3 блюда) 1,5 кг', price: 7.49, store: 'lidl' },
+              { name: 'Куриные бёдра 600 г', price: 2.22, store: 'lidl' },
+              { name: 'Салат микс (App)', price: 0.88, store: 'edeka' }
+            ]
+          },
+          {
+            day: 'Вт', full: 'Вторник', cost: 9.8,
+            b: 'Тосты из багета с сыром Raclette и яйцом + зелёный лук',
+            l: 'Куриный суп с Suppengrün, картофелем и лапшой',
+            d: 'Остатки пасты болоньезе + свежие мини-помидоры',
+            items: [
+              { name: 'Суповой набор Suppengrün', price: 1.49, store: 'edeka' },
+              { name: 'Зелёный лук', price: 0.49, store: 'edeka' },
+              { name: 'Мини-помидоры (3 за 3 €)', price: 3.00, store: 'edeka' },
+              { name: 'Сыр Raclette 400 г', price: 3.49, store: 'lidl' }
+            ]
+          },
+          {
+            day: 'Ср', full: 'Среда', cost: 11.4,
+            b: 'Творог (Magerquark) с йогуртом, яблоком и овсянкой',
+            l: 'Сливочная паста с куриным филе и овощной смесью',
+            d: 'Котлеты из фарша (2/3) + картофельное пюре + огурец',
+            items: [
+              { name: 'Куриное филе 600 г', price: 4.99, store: 'lidl' },
+              { name: 'EDEKA Bio Buttergemüse', price: 1.29, store: 'edeka' },
+              { name: 'Сливки для соуса', price: 0.99, store: 'lidl' },
+              { name: 'Творог Magerquark 500 г', price: 1.39, store: 'lidl' }
+            ]
+          },
+          {
+            day: 'Чт', full: 'Четверг', cost: 10.2,
+            b: 'Яичница-шакшука с помидорами, перцем и багетом',
+            l: 'Доедаем котлеты с рисом и кукурузой Freshona',
+            d: 'Запечённые окорочка (E-Center, 1 кг) + морковь/картошка',
+            items: [
+              { name: 'Куриные окорочка 1 кг', price: 4.44, store: 'edeka' },
+              { name: 'Кукуруза Freshona', price: 0.79, store: 'lidl' },
+              { name: 'Ореховый багет 330 г', price: 1.11, store: 'edeka' },
+              { name: 'Рис 1 кг', price: 1.99, store: 'lidl' }
+            ]
+          },
+          {
+            day: 'Пт', full: 'Пятница', cost: 11.5,
+            b: 'Овсяноблин / омлет с сыром Gouda и зеленью',
+            l: 'Окорочка с крокетами McCain и свежим салатом',
+            d: 'Чили-рагу (остаток 1/3 фарша + фасоль + кукуруза + томаты)',
+            items: [
+              { name: 'Крокеты McCain 500 г', price: 1.49, store: 'edeka' },
+              { name: 'Фасоль консерв.', price: 0.79, store: 'lidl' },
+              { name: 'Томаты в собств. соку', price: 0.89, store: 'lidl' },
+              { name: 'Яйца 10 шт', price: 2.29, store: 'lidl' }
+            ]
+          },
+          {
+            day: 'Сб', full: 'Суббота', cost: 11.3,
+            b: 'Горячие бутерброды с сыром + йогурт с бананом',
+            l: 'Куриный суп (свежая порция) или чили с хлебом',
+            d: 'Жаркое на сковороде: рис, овощная смесь, яйцо и соус',
+            items: [
+              { name: 'EDEKA Bio Buttergemüse', price: 1.29, store: 'edeka' },
+              { name: 'Йогурт натуральный 1 кг', price: 1.69, store: 'lidl' },
+              { name: 'Огурец + перец', price: 2.50, store: 'edeka' }
+            ]
+          },
+          {
+            day: 'Вс', full: 'Воскресенье', cost: 11.1,
+            b: 'Блинчики / оладьи из яиц, молока и овсянки + фрукты',
+            l: 'Картофельная запеканка с сыром Raclette и зеленью',
+            d: 'Салат-боул (рис, фасоль, кукуруза, помидоры, сыр, яйцо)',
+            items: [
+              { name: 'Молоко 1,5% 1 л', price: 1.09, store: 'lidl' },
+              { name: 'Сыр Gouda 400 г', price: 3.19, store: 'lidl' },
+              { name: 'Картофель 2,5 кг', price: 2.49, store: 'lidl' }
+            ]
+          }
+        ]
+      },
+      base: {
+        label: 'Базовое на любой месяц (~79 € / нед на двоих)',
+        days: [
+          { day: 'Пн', full: 'Понедельник', cost: 11.2, b: 'Овсянка с бананом и молоком', l: 'Паста с куриным соусом и томатами', d: 'Гречка/рис с жареным яйцом и овощами', items: [{ name: 'Овсянка 500 г', price: 0.79, store: 'lidl' }, { name: 'Макароны 500 г', price: 0.89, store: 'lidl' }] },
+          { day: 'Вт', full: 'Вторник', cost: 10.8, b: 'Бутерброды с сыром и варёным яйцом', l: 'Суп с картофелем, морковью и курицей', d: 'Рис с тунцом / фасолью и кукурузой', items: [{ name: 'Картофель 2,5 кг', price: 2.49, store: 'lidl' }, { name: 'Фасоль консерв.', price: 0.79, store: 'lidl' }] },
+          { day: 'Ср', full: 'Среда', cost: 11.9, b: 'Творог с йогуртом и яблоком', l: 'Картошка с котлетами и салатом', d: 'Омлет с сыром, помидорами и хлебом', items: [{ name: 'Творог 500 г', price: 1.39, store: 'lidl' }, { name: 'Яйца 10 шт', price: 2.29, store: 'lidl' }] },
+          { day: 'Чт', full: 'Четверг', cost: 11.0, b: 'Тосты с маслом/сыром и чай', l: 'Остатки котлет с пастой и огурцом', d: 'Овощное рагу с рисом и курицей', items: [{ name: 'Рис 1 кг', price: 1.99, store: 'lidl' }, { name: 'Овощи заморож.', price: 1.49, store: 'edeka' }] },
+          { day: 'Пт', full: 'Пятница', cost: 11.5, b: 'Овсянка с яблоком и корицей', l: 'Куриное филе на сковороде + пюре', d: 'Сэндвичи с сыром + свежий салат', items: [{ name: 'Хлеб', price: 1.50, store: 'lidl' }, { name: 'Салат микс', price: 1.29, store: 'edeka' }] },
+          { day: 'Сб', full: 'Суббота', cost: 11.6, b: 'Омлет с овощами и зеленью', l: 'Суп (вторая кастрюля) + тосты', d: 'Домашняя паста в сливочном соусе с грибами/курицей', items: [{ name: 'Сливки 200 мл', price: 0.99, store: 'lidl' }, { name: 'Молоко 1 л', price: 1.09, store: 'lidl' }] },
+          { day: 'Вс', full: 'Воскресенье', cost: 11.0, b: 'Оладьи из молока/овсянки + фрукты', l: 'Запечённый картофель с овощами', d: 'Тёплый салат: фасоль, яйцо, помидоры, сыр', items: [{ name: 'Сыр Gouda 400 г', price: 3.19, store: 'lidl' }, { name: 'Бананы 1 кг', price: 1.49, store: 'lidl' }] }
+        ]
+      }
+    };
+
+    function defaultState() {
+      return {
+        nav: 'home',
+        dealFilter: 'all',
+        menuMode: 'promo',
+        theme: 'auto',
+        settings: { me: 180, gf: 180, weeksMode: '4.33' },
+        customDeals: [],
+        items: [], // { id, name, price, store, checked }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        const d = defaultState();
+        return {
+          ...d, ...p,
+          settings: { ...d.settings, ...(p.settings || {}) },
+          customDeals: Array.isArray(p.customDeals) ? p.customDeals : [],
+          items: Array.isArray(p.items) ? p.items : [],
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let dealsData = FALLBACK_DEALS;
+    let toastTimer = null;
+
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function eur(n) {
+      const r = Math.round(Number(n || 0) * 100) / 100;
+      const str = Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/\.?0+$/, '');
+      return `${str.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} €`;
+    }
+
+    function weeklyBudget() {
+      const total = Number(state.settings.me || 0) + Number(state.settings.gf || 0);
+      const div = state.settings.weeksMode === '4' ? 4 : (52 / 12);
+      return total / div;
+    }
+
+    function allDeals() {
+      return [...state.customDeals, ...(dealsData.deals || [])];
+    }
+
+    function applyTheme() {
+      if (state.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', state.theme);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function germanStoreStatus() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', hour12: false
+        }).formatToParts(now);
+        const get = (t) => parts.find((p) => p.type === t)?.value || '';
+        const wd = get('weekday');
+        const hr = Number(get('hour'));
+        const dm = `${get('day')}.${get('month')}`;
+        if (wd === 'Sun') return { open: false, text: 'Закрыто (Вс)' };
+        if (dm === '25.12' || dm === '26.12' || dm === '01.01') return { open: false, text: `Праздник (${dm})` };
+        if (hr >= 7 && hr < 20) return { open: true, text: 'Открыто сейчас' };
+        return { open: false, text: 'Закрыто (07:00–20:00)' };
+      } catch {
+        return { open: true, text: 'Пн–Сб 07:00–20:00' };
+      }
+    }
+
+    function itemInList(name) {
+      const n = name.trim().toLowerCase();
+      return state.items.some((i) => i.name.trim().toLowerCase() === n);
+    }
+
+    function addItem(name, price, store) {
+      if (itemInList(name)) {
+        showToast('Уже есть в списке');
+        return;
+      }
+      state.items.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: name.trim(),
+        price: Math.max(0, Math.round(Number(price || 0) * 100) / 100),
+        store: store || 'other',
+        checked: false,
+      });
+      save();
+      render();
+      showToast('Добавлено в список');
+    }
+
+    function render() {
+      applyTheme();
+      const s = state.settings;
+      const monthTotal = Number(s.me || 0) + Number(s.gf || 0);
+      const wb = weeklyBudget();
+      const bought = state.items.filter((i) => i.checked).reduce((a, i) => a + Number(i.price || 0), 0);
+      const planned = state.items.filter((i) => !i.checked).reduce((a, i) => a + Number(i.price || 0), 0);
+      const used = bought + planned;
+      const left = wb - used;
+
+      document.getElementById('header-sub').textContent = `Форхайм · ${eur(monthTotal)}/мес на двоих`;
+
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === state.nav));
+      ['home', 'deals', 'menu', 'list'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', state.nav !== v);
+      });
+
+      // HOME
+      const heroLeft = document.getElementById('hero-left');
+      heroLeft.textContent = eur(left);
+      heroLeft.className = `hero-val mono ${left < 0 ? 'err' : ''}`;
+      document.getElementById('hero-week-budget').textContent = eur(wb);
+      document.getElementById('hero-split').textContent = `${s.me} + ${s.gf} €`;
+      document.getElementById('kpi-bought').textContent = eur(bought);
+      document.getElementById('kpi-planned').textContent = eur(planned);
+      document.getElementById('kpi-daily').textContent = eur(wb / 7);
+
+      const barBase = Math.max(wb, used, 1);
+      document.getElementById('hero-bought-bar').style.width = `${((bought / barBase) * 100).toFixed(1)}%`;
+      document.getElementById('hero-plan-bar').style.width = `${((planned / barBase) * 100).toFixed(1)}%`;
+
+      // Today's menu (Mon=0..Sun=6)
+      const jsDay = new Date().getDay();
+      const dayIdx = jsDay === 0 ? 6 : jsDay - 1;
+      const activeMenu = MENUS[state.menuMode];
+      const todayObj = activeMenu.days[dayIdx] || activeMenu.days[0];
+      document.getElementById('today-day-lbl').textContent = todayObj.full;
+      document.getElementById('today-cost-lbl').textContent = `≈ ${eur(todayObj.cost)} на двоих`;
+      document.getElementById('today-meals').innerHTML = `
+        <div class="meal-row"><span class="meal-lbl">Завтрак</span><span>${esc(todayObj.b)}</span></div>
+        <div class="meal-row"><span class="meal-lbl">Обед</span><span>${esc(todayObj.l)}</span></div>
+        <div class="meal-row"><span class="meal-lbl">Ужин</span><span>${esc(todayObj.d)}</span></div>`;
+
+      // Deal spotlight (top 3)
+      document.getElementById('spotlight-week').textContent = dealsData.weekLabel || 'Актуальные акции';
+      const spots = allDeals().filter((d) => d.top).slice(0, 3);
+      document.getElementById('spotlight-list').innerHTML = spots.map((d) => {
+        const added = itemInList(`${d.title} (${d.size || 'акция'})`.trim());
+        const bCls = d.store === 'lidl' ? 'badge-lidl' : 'badge-edeka';
+        return `<div class="store-card" style="padding:10px 12px;gap:6px">
+          <div class="deal-top">
+            <div style="min-width:0">
+              <div style="display:flex;gap:5px;align-items:center;margin-bottom:3px;flex-wrap:wrap">
+                <span class="badge ${bCls}">${d.store === 'lidl' ? 'Lidl' : 'E center'}</span>
+                ${d.badge ? `<span class="badge badge-deal">${esc(d.badge)}</span>` : ''}
+              </div>
+              <div class="deal-title">${esc(d.title)} <span class="deal-de">${esc(d.size || '')}</span></div>
+            </div>
+            <div style="text-align:right">
+              <div class="deal-price mono">${eur(d.price)}</div>
+              ${d.perKg ? `<div class="deal-de">${esc(d.perKg)}</div>` : ''}
+            </div>
+          </div>
+          <div class="deal-foot">
+            <span class="deal-tip">${esc(d.mealIdea || '')}</span>
+            <button type="button" data-deal-add="${d.id}" class="btn-chip ${added ? 'added' : ''}">${added ? 'В списке ✓' : '+ В список'}</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Stores
+      const status = germanStoreStatus();
+      document.getElementById('stores-list').innerHTML = STORES.map((st) => `
+        <div class="store-card">
+          <div class="store-top">
+            <span class="badge ${st.badge}">${st.name}</span>
+            <span class="badge ${status.open ? 'badge-open' : 'badge-closed'}">${status.text}</span>
+          </div>
+          <div class="store-name">${esc(st.addr)}</div>
+          <div class="deal-tip">${esc(st.hours)} · ${esc(st.note)}</div>
+          <div class="store-links">
+            <a class="btn-link" href="${st.map}" target="_blank" rel="noopener">📍 Карта</a>
+            <a class="btn-link" href="${st.site}" target="_blank" rel="noopener">📰 Страница / акции</a>
+          </div>
+        </div>`).join('');
+
+      // DEALS TAB
+      document.getElementById('deals-week-lbl').textContent = `${dealsData.weekLabel || ''} · обновлено ${dealsData.updatedAt || ''}`;
+      document.getElementById('deals-source-note').textContent = dealsData.sourceNote || '';
+      document.querySelectorAll('[data-df]').forEach((b) => b.classList.toggle('active', b.dataset.df === state.dealFilter));
+
+      const filtered = allDeals().filter((d) => {
+        if (state.dealFilter === 'top') return !!d.top;
+        if (state.dealFilter === 'lidl') return d.store === 'lidl';
+        if (state.dealFilter === 'edeka') return d.store === 'edeka';
+        return true;
+      });
+      document.getElementById('deals-list').innerHTML = filtered.map((d) => {
+        const label = d.size ? `${d.title} (${d.size})` : d.title;
+        const added = itemInList(label);
+        const bCls = d.store === 'lidl' ? 'badge-lidl' : 'badge-edeka';
+        const isCustom = state.customDeals.some((x) => x.id === d.id);
+        return `<div class="deal-card">
+          <div class="deal-top">
+            <div style="min-width:0">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+                <span class="badge ${bCls}">${d.store === 'lidl' ? 'Lidl' : 'E center Sorge'}</span>
+                ${d.badge ? `<span class="badge badge-deal">${esc(d.badge)}</span>` : ''}
+              </div>
+              <div class="deal-title">${esc(d.title)}</div>
+              <div class="deal-de">${esc(d.deName || '')}${d.size ? ` · ${esc(d.size)}` : ''}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="deal-price mono">${eur(d.price)}</div>
+              ${d.perKg ? `<div class="deal-de">${esc(d.perKg)}</div>` : ''}
+            </div>
+          </div>
+          ${d.mealIdea ? `<p class="deal-tip">💡 ${esc(d.mealIdea)}</p>` : ''}
+          <div class="deal-foot">
+            <div style="display:flex;gap:6px">
+              <button type="button" data-deal-add="${d.id}" class="btn-chip ${added ? 'added' : ''}">${added ? 'В списке ✓' : '+ В список'}</button>
+              ${isCustom ? `<button type="button" data-deal-del="${d.id}" class="del-btn">✕</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-deal-add]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const d = allDeals().find((x) => x.id === b.dataset.dealAdd);
+          if (!d) return;
+          const label = d.size ? `${d.title} (${d.size})` : d.title;
+          addItem(label, d.price, d.store);
+        });
+      });
+      document.querySelectorAll('[data-deal-del]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.customDeals = state.customDeals.filter((x) => x.id !== b.dataset.dealDel);
+          save();
+          render();
+        });
+      });
+
+      // MENU TAB
+      document.querySelectorAll('[data-mm]').forEach((b) => b.classList.toggle('active', b.dataset.mm === state.menuMode));
+      document.getElementById('menu-total-lbl').textContent = activeMenu.label;
+      document.getElementById('menu-days-list').innerHTML = activeMenu.days.map((day, idx) => `
+        <div class="day-card ${idx === dayIdx ? 'today' : ''}">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">${day.full} ${idx === dayIdx ? '<span class="badge badge-open" style="margin-left:4px">Сегодня</span>' : ''}</h3>
+              <p class="card-sub mono">≈ ${eur(day.cost)} на двоих</p>
+            </div>
+            <button type="button" data-day-add="${idx}" class="btn-chip">+ Продукты</button>
+          </div>
+          <div class="meal-row"><span class="meal-lbl">Завтрак</span><span>${esc(day.b)}</span></div>
+          <div class="meal-row"><span class="meal-lbl">Обед</span><span>${esc(day.l)}</span></div>
+          <div class="meal-row"><span class="meal-lbl">Ужин</span><span>${esc(day.d)}</span></div>
+        </div>`).join('');
+      document.querySelectorAll('[data-day-add]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const day = activeMenu.days[Number(b.dataset.dayAdd)];
+          if (!day) return;
+          let count = 0;
+          for (const it of day.items) {
+            if (!itemInList(it.name)) {
+              state.items.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...it, checked: false });
+              count++;
+            }
+          }
+          save();
+          render();
+          showToast(count > 0 ? `Добавлено позиций: ${count}` : 'Всё уже в списке');
+        });
+      });
+
+      // LIST TAB
+      document.getElementById('list-summary-lbl').textContent = `${state.items.length} поз. · ${eur(used)} из ${eur(wb)} (${left < 0 ? `перебор ${eur(Math.abs(left))}` : `запас ${eur(left)}`})`;
+      document.getElementById('list-bought-bar').style.width = `${((bought / barBase) * 100).toFixed(1)}%`;
+      document.getElementById('list-plan-bar').style.width = `${((planned / barBase) * 100).toFixed(1)}%`;
+
+      const groups = [
+        { key: 'lidl', title: 'Lidl (Bügstraße 80)', badge: 'badge-lidl' },
+        { key: 'edeka', title: 'E center Sorge (Bamberger Str. 51)', badge: 'badge-edeka' },
+        { key: 'other', title: 'Другой магазин', badge: 'badge-deal' },
+      ];
+      const groupsEl = document.getElementById('shop-groups');
+      if (state.items.length === 0) {
+        groupsEl.innerHTML = `<div class="card"><p class="empty">Список пока пуст. Нажми «Заполнить на неделю (~76 €)», чтобы сразу получить готовую корзину на двоих, или добавь товары из вкладок «Акции» и «Меню».</p></div>`;
+      } else {
+        groupsEl.innerHTML = groups.map((g) => {
+          const gItems = state.items.filter((i) => i.store === g.key).sort((a, b) => Number(a.checked) - Number(b.checked));
+          if (gItems.length === 0) return '';
+          const gSum = gItems.reduce((a, i) => a + Number(i.price || 0), 0);
+          return `<div class="shop-group">
+            <div class="row-between">
+              <span class="badge ${g.badge}">${g.title}</span>
+              <span class="mono kpi-label"><strong>${eur(gSum)}</strong></span>
+            </div>
+            <div>
+              ${gItems.map((it) => `
+                <div class="shop-row">
+                  <div class="shop-check" data-toggle="${it.id}">
+                    <span class="chk-box ${it.checked ? 'checked' : ''}">${it.checked ? '✓' : ''}</span>
+                    <div style="min-width:0">
+                      <div class="shop-name ${it.checked ? 'checked' : ''}">${esc(it.name)}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:7px;flex-shrink:0">
+                    <span class="mono" style="font-size:13px;font-weight:700">${it.price > 0 ? eur(it.price) : '—'}</span>
+                    <button type="button" data-del-item="${it.id}" class="del-btn">✕</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        }).join('');
+        groupsEl.querySelectorAll('[data-toggle]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const it = state.items.find((x) => x.id === el.dataset.toggle);
+            if (it) { it.checked = !it.checked; save(); render(); }
+          });
+        });
+        groupsEl.querySelectorAll('[data-del-item]').forEach((el) => {
+          el.addEventListener('click', () => {
+            state.items = state.items.filter((x) => x.id !== el.dataset.delItem);
+            save();
+            render();
+          });
+        });
+      }
+
+      // Settings fields
+      document.getElementById('set-me').value = s.me;
+      document.getElementById('set-gf').value = s.gf;
+      document.getElementById('set-weeks').value = s.weeksMode;
+      document.querySelectorAll('.theme-pill').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.theme));
+    }
+
+    function loadFullBasket() {
+      let added = 0;
+      for (const it of WEEKLY_BASKET) {
+        if (!itemInList(it.name)) {
+          state.items.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...it, checked: false });
+          added++;
+        }
+      }
+      save();
+      state.nav = 'list';
+      render();
+      showToast(added > 0 ? `Загружено товаров: ${added}` : 'Вся корзина уже в списке');
+    }
+
+    // Navigation & actions
+    document.querySelectorAll('.nav-btn').forEach((b) => {
+      b.addEventListener('click', () => { state.nav = b.dataset.nav; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+    document.getElementById('go-menu-btn').addEventListener('click', () => { state.nav = 'menu'; save(); render(); });
+    document.getElementById('go-deals-btn').addEventListener('click', () => { state.nav = 'deals'; save(); render(); });
+    document.querySelectorAll('[data-df]').forEach((b) => {
+      b.addEventListener('click', () => { state.dealFilter = b.dataset.df; save(); render(); });
+    });
+    document.querySelectorAll('[data-mm]').forEach((b) => {
+      b.addEventListener('click', () => { state.menuMode = b.dataset.mm; save(); render(); });
+    });
+
+    document.getElementById('load-full-basket-btn').addEventListener('click', loadFullBasket);
+    document.getElementById('list-load-week-btn').addEventListener('click', loadFullBasket);
+    document.getElementById('list-clear-checked-btn').addEventListener('click', () => {
+      const before = state.items.length;
+      state.items = state.items.filter((i) => !i.checked);
+      save();
+      render();
+      showToast(before !== state.items.length ? 'Купленные убраны' : 'Нет отмеченных товаров');
+    });
+
+    document.getElementById('copy-list-btn').addEventListener('click', async () => {
+      if (state.items.length === 0) { showToast('Список пуст'); return; }
+      const makeSec = (k, title) => {
+        const arr = state.items.filter((i) => i.store === k && !i.checked);
+        if (!arr.length) return '';
+        const sum = arr.reduce((a, i) => a + Number(i.price || 0), 0);
+        return `${title} (~${eur(sum)}):\n` + arr.map((i) => `• ${i.name}${i.price > 0 ? ` — ${eur(i.price)}` : ''}`).join('\n');
+      };
+      const parts = [makeSec('lidl', 'Lidl (Bügstr. 80)'), makeSec('edeka', 'E center Sorge (Bamberger Str. 51)'), makeSec('other', 'Другое')].filter(Boolean);
+      const total = state.items.filter((i) => !i.checked).reduce((a, i) => a + Number(i.price || 0), 0);
+      const text = `Список покупок (лимит ${eur(weeklyBudget())}/нед)\n\n${parts.join('\n\n')}\n\nИтого: ~${eur(total)}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Список скопирован!');
+      } catch {
+        showToast('Не удалось скопировать');
+      }
+    });
+
+    // Modals
+    const openBackdrop = (id) => document.getElementById(id).classList.remove('hidden');
+    const closeBackdrop = (id) => document.getElementById(id).classList.add('hidden');
+
+    document.getElementById('open-add-item-btn').addEventListener('click', () => { openBackdrop('item-backdrop'); setTimeout(() => document.getElementById('it-name').focus(), 50); });
+    document.getElementById('item-close').addEventListener('click', () => closeBackdrop('item-backdrop'));
+    document.getElementById('item-backdrop').addEventListener('click', (e) => { if (e.target.id === 'item-backdrop') closeBackdrop('item-backdrop'); });
+    document.getElementById('item-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      addItem(document.getElementById('it-name').value, document.getElementById('it-price').value, document.getElementById('it-store').value);
+      e.target.reset();
+      closeBackdrop('item-backdrop');
+    });
+
+    document.getElementById('open-custom-deal-btn').addEventListener('click', () => { openBackdrop('deal-backdrop'); setTimeout(() => document.getElementById('dl-title').focus(), 50); });
+    document.getElementById('deal-close').addEventListener('click', () => closeBackdrop('deal-backdrop'));
+    document.getElementById('deal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'deal-backdrop') closeBackdrop('deal-backdrop'); });
+    document.getElementById('deal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.customDeals.unshift({
+        id: `custom-${Date.now()}`,
+        title: document.getElementById('dl-title').value.trim(),
+        price: Math.round(Number(document.getElementById('dl-price').value) * 100) / 100,
+        store: document.getElementById('dl-store').value,
+        mealIdea: document.getElementById('dl-tip').value.trim(),
+        badge: 'Своя',
+        top: true,
+        deName: '',
+        size: ''
+      });
+      save();
+      e.target.reset();
+      closeBackdrop('deal-backdrop');
+      render();
+      showToast('Скидка сохранена');
+    });
+
+    document.getElementById('open-settings-btn').addEventListener('click', () => openBackdrop('settings-backdrop'));
+    document.getElementById('settings-close').addEventListener('click', () => closeBackdrop('settings-backdrop'));
+    document.getElementById('settings-backdrop').addEventListener('click', (e) => { if (e.target.id === 'settings-backdrop') closeBackdrop('settings-backdrop'); });
+
+    document.getElementById('set-me').addEventListener('change', (e) => { state.settings.me = Math.max(0, Number(e.target.value) || 0); save(); render(); });
+    document.getElementById('set-gf').addEventListener('change', (e) => { state.settings.gf = Math.max(0, Number(e.target.value) || 0); save(); render(); });
+    document.getElementById('set-weeks').addEventListener('change', (e) => { state.settings.weeksMode = e.target.value; save(); render(); });
+    document.querySelectorAll('.theme-pill').forEach((b) => {
+      b.addEventListener('click', () => { state.theme = b.dataset.theme; save(); render(); });
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      state = defaultState();
+      save();
+      closeBackdrop('settings-backdrop');
+      render();
+      showToast('Данные сброшены');
+    });
+
+    // Load live deals.json if available
+    fetch('./deals.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.deals)) {
+          dealsData = data;
+          render();
+        }
+      })
+      .catch(() => {});
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
