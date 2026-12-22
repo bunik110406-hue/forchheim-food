@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Fetch current live offers for E center Sorge (Forchheim, market 022757) and
-current Lidl Aktionsprospekt metadata/deals, translate common German product
-names into Russian, drop expired deals, and write deals.json.
+"""Fully autonomous deals updater for Forchheim (E center Sorge + Lidl).
 
-Uses only Python stdlib so GitHub Actions needs zero pip installs.
+Sources (100% public, stdlib-only, zero API keys):
+  1. E center Sorge (Bamberger Str. 51, Forchheim, market 022757)
+     -> https://www.edeka.de/maerkte/022757/angebote/
+  2. Lidl weekly offers
+     -> Latest Lidl Prospekt article discovered on https://www.kaufda.de/insights/
+        (structured embedded JSON "offers" + food price sentences)
+     -> Active Lidl leaflet URL from https://www.lidl.de/c/online-prospekte/s10005610
+
+Drops all expired deals (validTo < today in Europe/Berlin), translates German
+product titles to Russian hints, excludes non-food/alcohol noise, writes deals.json.
 """
 
 from __future__ import annotations
@@ -20,9 +27,10 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEALS_PATH = os.path.join(REPO_ROOT, "deals.json")
 EDEKA_URL = "https://www.edeka.de/maerkte/022757/angebote/"
 LIDL_PROSPEKT_URL = "https://www.lidl.de/c/online-prospekte/s10005610"
+KAUFDA_INSIGHTS_URL = "https://www.kaufda.de/insights/"
+KAUFDA_SEARCH_LIDL = "https://www.kaufda.de/insights/?s=lidl+prospekt"
 UA = "Python-urllib/3.12"
 
-# Longest phrases first for clean DE -> RU hints / search keywords
 RU_DICT: list[tuple[str, str]] = [
     # Sausages, ham & deli
     ("wiener würstchen", "Венские сосиски"),
@@ -47,6 +55,7 @@ RU_DICT: list[tuple[str, str]] = [
     ("wurst", "Колбаса"),
     ("würstchen", "Сосиски"),
     ("salami", "Салями"),
+    ("hähnchenschinken", "Куриная ветчина"),
     ("schinken", "Ветчина"),
     ("kasseler", "Копчёная свинина"),
     ("bacon|bauchspeck|frühstücksspeck", "Бекон"),
@@ -64,10 +73,15 @@ RU_DICT: list[tuple[str, str]] = [
     ("putenbrust", "Филе индейки"),
     ("pute", "Индейка"),
     ("hackfleisch", "Фарш"),
-    ("rinderfilet|roastbeef", "Говядина (вырезка/ростбиф)"),
+    ("kalbs-?fonduefleisch", "Телятина кусочками"),
+    ("rinder-?fonduefleisch", "Говядина кусочками"),
+    ("schweine-?fonduefleisch", "Свинина кусочками"),
+    ("fonduefleisch", "Мясо кусочками"),
+    ("rinderfilet|roastbeef", "Говядина (вырезка / ростбиф)"),
     ("rinder", "Говядина"),
     ("schweinefilet", "Свиная вырезка"),
     ("schweine", "Свинина"),
+    ("lammlachs", "Баранина (филе)"),
     ("schnitzel", "Шницель"),
     ("gulasch", "Гуляш"),
     ("gyros", "Гирос"),
@@ -87,6 +101,7 @@ RU_DICT: list[tuple[str, str]] = [
     ("fisch", "Рыба"),
     # Dairy & eggs
     ("frischkäse", "Творожный сыр"),
+    ("raclette-?variation", "Набор сыров для раклета"),
     ("raclette", "Сыр для раклета"),
     ("mozzarella", "Моцарелла"),
     ("camembert", "Камамбер"),
@@ -99,7 +114,7 @@ RU_DICT: list[tuple[str, str]] = [
     ("buttergemüse", "Овощная смесь в масле"),
     ("kräuterbutter", "Масло с зеленью"),
     ("butter", "Сливочное масло"),
-    ("margerine|margarine", "Маргарин"),
+    ("margarine", "Маргарин"),
     ("schlagsahne|kochsahne|sahne", "Сливки"),
     ("schmand|crème fraîche", "Жирная сметана"),
     ("magerquark", "Обезжиренный творог"),
@@ -157,12 +172,16 @@ RU_DICT: list[tuple[str, str]] = [
     ("obst", "Фрукты"),
     # Bakery & pantry
     ("walnussbaguette", "Ореховый багет"),
+    ("bauernbaguette", "Фермерский багет"),
     ("baguette", "Багет"),
     ("ciabatta", "Чиабатта"),
+    ("partykranz", "Хлебный венок / булочки"),
     ("croissant", "Круассан"),
+    ("berliner", "Пончики с начинкой"),
     ("brötchen", "Булочки"),
     ("toast", "Тостовый хлеб"),
     ("brot", "Хлеб"),
+    ("gebäck", "Выпечка / печенье"),
     ("spaghetti", "Спагетти"),
     ("nudeln|pasta|penne|fusilli", "Макароны / паста"),
     ("reis", "Рис"),
@@ -198,19 +217,22 @@ RU_DICT: list[tuple[str, str]] = [
     ("nüsse|mandeln|walnuss", "Орехи"),
 ]
 
-# Categories to keep as food (exclude alcohol/non-food noise unless searched? Keep Getränke/Sonstiges lightly filtered)
 EXCLUDE_CATS = {"Tiernahrung"}
 ALCOHOL_WORDS = (
     "sekt", "prosecco", "wein", "whiskey", "whisky", "wodka", "vodka", "rum",
     "gin", "likör", "likoer", "bier", "krombacher", "paulaner", "augustiner",
     "glühwein", "baileys", "jules mumm", "jim beam", "johnnie walker",
     "glenfiddich", "jagermeister", "jägermeister", "aperol", "champagner",
-    "sprizz", "spritz", "feuerwerk", "raclette-grill", "raketen",
+    "sprizz", "spritz", "feuerwerk", "raketen",
 )
 NON_FOOD_WORDS = (
     "pril", "spülmittel", "waschmittel", "toilettenpapier", "küchentücher",
     "zahnpasta", "duschgel", "shampoo", "deo ", "creme ", "hund", "katze",
-    "blumen", "orchidee", "kerze", "batterie", "tischdecke",
+    "blumen", "orchidee", "kerze", "batterie", "tischdecke", "raclette-grill",
+    "gravierstift", "weihnachtstüten", "bastel-set", "bettwäsche", "spielzelt",
+    "kartenspiel", "spielfigur", "dekokissen", "gesellschaftsspiel", "toaster",
+    "wasserkocher", "teebereiter", "kopfkissen", "bettdecke", "kleid", "jacke",
+    "schuh", "werkzeug", "bohrer", "lampe", "topfset", "pfanne", "mixer",
 )
 
 CAT_MAP = {
@@ -225,6 +247,27 @@ CAT_MAP = {
     "Drogerie": "household",
     "Sonstiges": "other",
 }
+
+
+def guess_cat(name: str, desc: str = "") -> str:
+    low = f"{name} {desc}".lower()
+    if any(k in low for k in ("wurst", "salami", "schinken", "hähnchen", "pute", "hack", "fleisch", "schwein", "rind", "kalb", "lamm", "ente", "gans", "bacon", "speck", "schnitzel")):
+        return "meat"
+    if any(k in low for k in ("fisch", "lachs", "forelle", "thunfisch", "garnele", "hering")):
+        return "fish"
+    if any(k in low for k in ("käse", "raclette", "milch", "joghurt", "quark", "skyr", "butter", "sahne", "eier", "mozzarella", "camembert")):
+        return "dairy"
+    if any(k in low for k in ("tomat", "gurke", "paprika", "zwiebel", "kartoffel", "möhre", "salat", "rucola", "apfel", "banane", "orange", "mango", "kiwi", "gemüse", "obst", "kohl", "pilz", "beere")):
+        return "produce"
+    if any(k in low for k in ("tiefkühl", "tk", "pizza", "eis", "kroketten", "pommes")):
+        return "frozen"
+    if any(k in low for k in ("kaffee", "tee", "saft", "wasser", "cola", "pepsi")):
+        return "drinks"
+    if any(k in low for k in ("schokolade", "keks", "waffel", "chips", "gebäck", "berliner")):
+        return "snacks"
+    if any(k in low for k in ("brot", "baguette", "ciabatta", "brötchen", "partykranz", "nudeln", "pasta", "reis", "mais", "bohne", "öl", "mehl")):
+        return "pantry"
+    return "other"
 
 
 def translate_ru(de_name: str, desc: str = "") -> str:
@@ -249,7 +292,7 @@ def translate_ru(de_name: str, desc: str = "") -> str:
     return " / ".join(hits) if hits else ""
 
 
-def is_clean_food(name: str, desc: str, cat: str) -> bool:
+def is_clean_food(name: str, desc: str, cat: str = "") -> bool:
     if cat in EXCLUDE_CATS:
         return False
     low = f"{name} {desc}".lower()
@@ -301,29 +344,104 @@ def fetch_edeka_022757(today: str) -> list[dict]:
         promo_type = (d.get("promotion_item_type") or "").strip()
         size_m = re.search(r"\b(\d+(?:[.,]\d+)?\s*(?:g|kg|ml|l|Stück|Packung|Bund|Beutel|Dose|Glas|Becher))\b", desc, re.I)
         size = size_m.group(1) if size_m else ""
-        # Try detect App-Preis
-        is_app = "app" in (a.lower()) and "edeka app" in (desc.lower() + " " + promo_type.lower())
+        is_app = "app" in a.lower() and "edeka app" in (desc.lower() + " " + promo_type.lower())
         badge = "EDEKA App" if is_app else (promo_type if promo_type else "Акция")
-        ru = translate_ru(name, desc)
         out.append({
             "id": f"edeka-{pid}",
             "store": "edeka",
             "deName": name,
-            "ruName": ru,
+            "ruName": translate_ru(name, desc),
             "brand": brand,
             "desc": desc[:140],
             "size": size,
             "price": round(float(price), 2),
             "badge": badge,
-            "category": CAT_MAP.get(cat_de, "other"),
+            "category": CAT_MAP.get(cat_de, guess_cat(name, desc)),
             "validTo": exp,
             "img": img_m.group(1) if img_m else "",
         })
     return out
 
 
+def find_latest_kaufda_lidl_urls() -> list[str]:
+    urls = []
+    for src in (KAUFDA_INSIGHTS_URL, KAUFDA_SEARCH_LIDL):
+        try:
+            raw = fetch_text(src, timeout=12)
+            found = re.findall(r"https://www\.kaufda\.de/insights/lidl-prospekt-[a-z0-9\-]+/", raw)
+            for u in found:
+                if u not in urls:
+                    urls.append(u)
+        except Exception:
+            continue
+    return urls[:3]
+
+
+def parse_article_price_sentences(raw_html: str, default_valid_to: str) -> list[dict]:
+    """Extract clean food deals from kaufDA Lidl article prose paragraphs."""
+    # Keep text inside <p> tags
+    paras = re.findall(r"<p\b[^>]*>(.*?)</p>", raw_html, re.S)
+    results = []
+    seen = set()
+    # Pattern: "<Name> ... (kostet|kosten|gibt es|bekommt ihr) ... <price> Euro (je/für <size>)?"
+    pat = re.compile(
+        r"([A-ZÄÖÜ][A-Za-zÄÖÜäöüß0-9\-\s'/&]{2,55}?)\s+"
+        r"(?:kostet|kosten|gibt es|bekommt ihr|findet ihr|ist)\s+"
+        r"(?:beispielhaft\s+|im\s+[^,]{1,25}\s+|mit\s+Lidl\s+Plus\s+für\s+|in\s+verschiedenen\s+Sorten\s+(?:für\s+|mit\s+Lidl\s+Plus\s+für\s+)?|für\s+|ab\s+)?"
+        r"(\d{1,2},\d{2})\s*Euro"
+        r"(?:\s+(?:je|für)\s+([^.,;]{1,30}))?",
+    )
+    bad_starts = ("Mit ", "Dazu ", "So ", "Wer ", "Als ", "Auch ", "Für ", "Im ", "Bei ", "In ", "Der ", "Die ", "Das ", "Ein ", "Eine ")
+    for p in paras:
+        clean = re.sub(r"<[^>]+>", " ", H.unescape(p))
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if "Euro" not in clean:
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+", clean):
+            m = pat.search(sent)
+            if not m:
+                continue
+            raw_name = m.group(1).strip()
+            for pref in bad_starts:
+                if raw_name.startswith(pref):
+                    raw_name = raw_name[len(pref):].strip()
+            # Drop leading clauses before comma
+            if "," in raw_name:
+                raw_name = raw_name.split(",")[-1].strip()
+            raw_name = re.sub(r"^(?:frische[sn]?|ganze[sn]?)\s+", "", raw_name, flags=re.I).strip()
+            if len(raw_name) < 3 or len(raw_name) > 55:
+                continue
+            ru = translate_ru(raw_name)
+            if not ru:
+                # Only keep prose-extracted items we confidently recognize as food
+                continue
+            if not is_clean_food(raw_name, sent):
+                continue
+            price = round(float(m.group(2).replace(",", ".")), 2)
+            size = (m.group(3) or "").strip()
+            key = f"{raw_name.lower()}|{price}"
+            if key in seen:
+                continue
+            seen.add(key)
+            is_plus = "lidl plus" in sent.lower()
+            results.append({
+                "id": f"lidl-txt-{abs(hash(key)) % 10**9}",
+                "store": "lidl",
+                "deName": raw_name,
+                "ruName": ru,
+                "brand": "",
+                "desc": size or "",
+                "size": size[:24] if size else "",
+                "price": price,
+                "badge": "Lidl Plus" if is_plus else "Акция",
+                "category": guess_cat(raw_name, sent),
+                "validTo": default_valid_to,
+                "img": "",
+            })
+    return results
+
+
 def fetch_lidl_flyer_info(today: str) -> dict:
-    """Return latest active Lidl Aktionsprospekt metadata (URL, start, end)."""
     try:
         raw = fetch_text(LIDL_PROSPEKT_URL)
         slugs = sorted(set(re.findall(r"aktionsprospekt-(\d{2}-\d{2}-\d{4})-(\d{2}-\d{2}-\d{4})-([a-z0-9]+)", raw)))
@@ -350,18 +468,80 @@ def fetch_lidl_flyer_info(today: str) -> dict:
     return {"validFrom": "", "validTo": "", "url": LIDL_PROSPEKT_URL}
 
 
-def load_existing_lidl(today: str) -> list[dict]:
-    if not os.path.exists(DEALS_PATH):
-        return []
-    try:
-        with open(DEALS_PATH, "r", encoding="utf-8") as f:
-            old = json.load(f)
-        return [
-            d for d in old.get("deals", [])
-            if d.get("store") == "lidl" and (not d.get("validTo") or d["validTo"] >= today)
-        ]
-    except Exception:
-        return []
+def fetch_lidl_deals_auto(today: str, default_valid_to: str) -> list[dict]:
+    """Fetch structured JSON offers + recognized food prose deals from kaufDA Lidl articles."""
+    out = []
+    seen = set()
+    dec = json.JSONDecoder()
+    for art_url in find_latest_kaufda_lidl_urls():
+        try:
+            raw = fetch_text(art_url, timeout=15)
+        except Exception:
+            continue
+        # 1. Structured JSON offers embedded by kaufDA
+        for m in re.finditer(r'"offers"\s*:\s*\[', raw):
+            try:
+                arr, _ = dec.raw_decode(raw[m.end() - 1:])
+            except Exception:
+                continue
+            if not isinstance(arr, list):
+                continue
+            for o in arr:
+                if not isinstance(o, dict):
+                    continue
+                pub = (o.get("publisherName") or "").lower()
+                if pub and "lidl" not in pub:
+                    continue
+                title = (o.get("title") or "").strip()
+                desc = (o.get("description") or "").strip()
+                brand = (o.get("brand") or "").strip()
+                prices = o.get("prices") or {}
+                mp = prices.get("mainPrice")
+                if not title or mp is None:
+                    continue
+                exp = (o.get("validUntil") or "")[:10] or default_valid_to
+                if exp and exp < today:
+                    continue
+                if not is_clean_food(title, desc):
+                    continue
+                key = f"{title.lower()}|{mp}"
+                if key in seen:
+                    continue
+                seen.add(key)
+                per = (prices.get("priceByBaseUnit") or "").strip()
+                img_obj = o.get("offerImages") or []
+                img = ""
+                if isinstance(img_obj, list) and img_obj:
+                    first = img_obj[0]
+                    if isinstance(first, dict):
+                        img = first.get("url") or first.get("large") or first.get("normal") or ""
+                    elif isinstance(first, str):
+                        img = first
+                out.append({
+                    "id": f"lidl-{o.get('id') or abs(hash(key)) % 10**9}",
+                    "store": "lidl",
+                    "deName": title,
+                    "ruName": translate_ru(title, desc),
+                    "brand": brand,
+                    "desc": per or desc[:120],
+                    "size": per[:24] if per else "",
+                    "price": round(float(mp), 2),
+                    "badge": "Акция",
+                    "category": guess_cat(title, desc),
+                    "validTo": exp,
+                    "img": img,
+                })
+        # 2. Food prose items recognized by RU_DICT (covers meat/poultry/dairy/pantry in article text)
+        for p_item in parse_article_price_sentences(raw, default_valid_to):
+            key = f"{p_item['deName'].lower()}|{p_item['price']}"
+            # Skip near-duplicates already in structured JSON
+            if any(p_item["price"] == x["price"] and p_item["deName"].lower()[:10] in x["deName"].lower() for x in out):
+                continue
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(p_item)
+    return out
 
 
 def week_label(today_dt: dt.date) -> str:
@@ -376,6 +556,10 @@ def main() -> None:
     now = dt.datetime.now(tz)
     today = now.strftime("%Y-%m-%d")
 
+    lidl_info = fetch_lidl_flyer_info(today)
+    lidl_valid_to = lidl_info.get("validTo") or (now.date() + dt.timedelta(days=(5 - now.weekday()) % 7)).strftime("%Y-%m-%d")
+
+    # Fetch E center Sorge (022757)
     edeka_deals = []
     try:
         edeka_deals = fetch_edeka_022757(today)
@@ -383,20 +567,33 @@ def main() -> None:
     except Exception as e:
         print(f"WARNING: EDEKA fetch failed: {e}")
 
-    lidl_info = fetch_lidl_flyer_info(today)
-    lidl_deals = load_existing_lidl(today)
-    print(f"Kept {len(lidl_deals)} non-expired Lidl offers; active flyer -> {lidl_info.get('url')}")
+    # Fetch Lidl automatically from kaufDA latest Lidl Prospekt article
+    lidl_deals = []
+    try:
+        lidl_deals = fetch_lidl_deals_auto(today, lidl_valid_to)
+        print(f"Auto-fetched {len(lidl_deals)} active food offers for Lidl from kaufDA")
+    except Exception as e:
+        print(f"WARNING: Lidl fetch failed: {e}")
 
-    # If EDEKA fetch failed entirely, keep existing non-expired EDEKA deals
-    if not edeka_deals and os.path.exists(DEALS_PATH):
+    # Fallbacks keep only NON-EXPIRED items from previous deals.json
+    if os.path.exists(DEALS_PATH):
         try:
             with open(DEALS_PATH, "r", encoding="utf-8") as f:
                 old = json.load(f)
-            edeka_deals = [
-                d for d in old.get("deals", [])
-                if d.get("store") == "edeka" and (not d.get("validTo") or d["validTo"] >= today)
-            ]
-            print(f"Fallback kept {len(edeka_deals)} existing EDEKA offers")
+            if not edeka_deals:
+                edeka_deals = [
+                    d for d in old.get("deals", [])
+                    if d.get("store") == "edeka" and (not d.get("validTo") or d["validTo"] >= today)
+                ]
+            if len(lidl_deals) < 3:
+                old_lidl = [
+                    d for d in old.get("deals", [])
+                    if d.get("store") == "lidl" and (not d.get("validTo") or d["validTo"] >= today)
+                ]
+                seen_l = {(d["deName"].lower(), d["price"]) for d in lidl_deals}
+                for ol in old_lidl:
+                    if (ol["deName"].lower(), ol["price"]) not in seen_l:
+                        lidl_deals.append(ol)
         except Exception:
             pass
 
@@ -405,14 +602,14 @@ def main() -> None:
         "updatedAt": now.strftime("%Y-%m-%d %H:%M"),
         "weekLabel": week_label(now.date()),
         "lidlFlyerUrl": lidl_info.get("url") or LIDL_PROSPEKT_URL,
-        "lidlValidTo": lidl_info.get("validTo") or "",
+        "lidlValidTo": lidl_valid_to,
         "edekaCount": len(edeka_deals),
         "lidlCount": len(lidl_deals),
         "deals": all_deals,
     }
     with open(DEALS_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Wrote {len(all_deals)} total active deals to {DEALS_PATH}")
+    print(f"Wrote {len(all_deals)} total active deals (Lidl={len(lidl_deals)}, EDEKA={len(edeka_deals)})")
 
 
 if __name__ == "__main__":

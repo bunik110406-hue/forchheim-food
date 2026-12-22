@@ -1,4 +1,4 @@
-const CACHE = 'forchheim-food-v2';
+const CACHE = 'forchheim-food-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
-  // Network-first for deals.json and index.html so weekly updates show up immediately
   if (url.includes('deals.json') || url.endsWith('/') || url.includes('index.html')) {
     event.respondWith(
       fetch(event.request)
