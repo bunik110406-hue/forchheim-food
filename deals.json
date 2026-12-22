@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22 11:28",
+  "updatedAt": "2026-12-22 11:30",
   "weekLabel": "KW 52 · 21.12–26.12.2026",
   "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-f8a97e/ar/0",
   "lidlValidTo": "2026-12-26",
   "edekaCount": 195,
-  "lidlCount": 15,
+  "lidlCount": 16,
   "deals": [
     {
       "id": "lidl-1322fb98-8887-4d03-8a9d-c02750cded54",
@@ -77,6 +77,20 @@
       "img": ""
     },
     {
+      "id": "lidl-dc8b8837-78ed-44cc-9ccc-43e4ae4a6c5a",
+      "store": "lidl",
+      "deName": "Rinder-Fonduefleisch",
+      "ruName": "Говядина кусочками / Мясо кусочками",
+      "brand": "Metzgerfrisch",
+      "desc": "1 kg = 12.98",
+      "size": "1 kg = 12.98",
+      "price": 6.49,
+      "badge": "Акция",
+      "category": "meat",
+      "validTo": "2027-01-02",
+      "img": ""
+    },
+    {
       "id": "lidl-e5f31576-9da0-4fdd-a51e-091f7c83837f",
       "store": "lidl",
       "deName": "Frisches Kalbs-Fonduefleisch",
@@ -91,14 +105,28 @@
       "img": ""
     },
     {
-      "id": "lidl-dc8b8837-78ed-44cc-9ccc-43e4ae4a6c5a",
+      "id": "lidl-253e4323-739f-41cb-93d5-1de3c297912f",
       "store": "lidl",
-      "deName": "Rinder-Fonduefleisch",
-      "ruName": "Говядина кусочками / Мясо кусочками",
+      "deName": "Frisches Hähnchen-Fonduefleisch",
+      "ruName": "Курица / Мясо кусочками",
       "brand": "Metzgerfrisch",
-      "desc": "1 kg = 12.98",
-      "size": "1 kg = 12.98",
-      "price": 6.49,
+      "desc": "1 kg = 9.98",
+      "size": "1 kg = 9.98",
+      "price": 4.99,
+      "badge": "Акция",
+      "category": "meat",
+      "validTo": "2027-01-02",
+      "img": ""
+    },
+    {
+      "id": "lidl-fcd8eb85-389d-486a-a55f-4b8f25c7644a",
+      "store": "lidl",
+      "deName": "Frisches Puten-Fonduefleisch",
+      "ruName": "Индейка / Мясо кусочками",
+      "brand": "METZGERFRISCH",
+      "desc": "1 kg = 8.98",
+      "size": "1 kg = 8.98",
+      "price": 4.49,
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
@@ -119,20 +147,6 @@
       "img": ""
     },
     {
-      "id": "lidl-aab410a9-6b61-4bc3-a5f0-236916ef9dcf",
-      "store": "lidl",
-      "deName": "Frisches Puten-Fonduefleisch",
-      "ruName": "Индейка / Мясо кусочками",
-      "brand": "METZGERFRISCH",
-      "desc": "1 kg = 8.98",
-      "size": "1 kg = 8.98",
-      "price": 4.49,
-      "badge": "Акция",
-      "category": "meat",
-      "validTo": "2026-12-24",
-      "img": ""
-    },
-    {
       "id": "lidl-80aa9586-7117-42f8-ac5c-837758385d75",
       "store": "lidl",
       "deName": "Raclette Käse",
@@ -147,7 +161,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-925673994",
+      "id": "lidl-txt-230818591",
       "store": "lidl",
       "deName": "Bicolor Brioche Croissant mit Himbeerfüllung",
       "ruName": "Малина / Круассан",
@@ -161,7 +175,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-900642277",
+      "id": "lidl-txt-149313994",
       "store": "lidl",
       "deName": "Roastbeef vom irischen Weiderind",
       "ruName": "Говядина (вырезка / ростбиф)",
@@ -175,7 +189,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-344458564",
+      "id": "lidl-txt-274545525",
       "store": "lidl",
       "deName": "Hähnchenbrustfilets",
       "ruName": "Куриное филе (грудка) / Курица",
@@ -189,7 +203,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-330983115",
+      "id": "lidl-txt-286227161",
       "store": "lidl",
       "deName": "Le Rustique Raclette Käse in verschiedenen Sorten",
       "ruName": "Сыр для раклета / Сыр",
@@ -203,7 +217,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-608097242",
+      "id": "lidl-txt-126790265",
       "store": "lidl",
       "deName": "Milbona Raclette Käse Classic",
       "ruName": "Сыр для раклета / Сыр",
