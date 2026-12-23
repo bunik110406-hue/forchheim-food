@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22 11:30",
+  "updatedAt": "2026-12-23 07:08",
   "weekLabel": "KW 52 · 21.12–26.12.2026",
   "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026-f8a97e/ar/0",
   "lidlValidTo": "2026-12-26",
   "edekaCount": 195,
-  "lidlCount": 16,
+  "lidlCount": 15,
   "deals": [
     {
       "id": "lidl-1322fb98-8887-4d03-8a9d-c02750cded54",
@@ -15,20 +15,6 @@
       "desc": "1 kg = 5.24",
       "size": "1 kg = 5.24",
       "price": 1.99,
-      "badge": "Акция",
-      "category": "pantry",
-      "validTo": "2027-01-02",
-      "img": ""
-    },
-    {
-      "id": "lidl-9525df77-4931-450f-9e8f-f079c7d1e5e2",
-      "store": "lidl",
-      "deName": "Ciabatta",
-      "ruName": "Чиабатта",
-      "brand": "",
-      "desc": "1 kg = 1.97",
-      "size": "1 kg = 1.97",
-      "price": 0.59,
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
@@ -46,6 +32,20 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2026-12-24",
+      "img": ""
+    },
+    {
+      "id": "lidl-9525df77-4931-450f-9e8f-f079c7d1e5e2",
+      "store": "lidl",
+      "deName": "Ciabatta",
+      "ruName": "Чиабатта",
+      "brand": "",
+      "desc": "1 kg = 1.97",
+      "size": "1 kg = 1.97",
+      "price": 0.59,
+      "badge": "Акция",
+      "category": "pantry",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
@@ -77,20 +77,6 @@
       "img": ""
     },
     {
-      "id": "lidl-dc8b8837-78ed-44cc-9ccc-43e4ae4a6c5a",
-      "store": "lidl",
-      "deName": "Rinder-Fonduefleisch",
-      "ruName": "Говядина кусочками / Мясо кусочками",
-      "brand": "Metzgerfrisch",
-      "desc": "1 kg = 12.98",
-      "size": "1 kg = 12.98",
-      "price": 6.49,
-      "badge": "Акция",
-      "category": "meat",
-      "validTo": "2027-01-02",
-      "img": ""
-    },
-    {
       "id": "lidl-e5f31576-9da0-4fdd-a51e-091f7c83837f",
       "store": "lidl",
       "deName": "Frisches Kalbs-Fonduefleisch",
@@ -99,6 +85,20 @@
       "desc": "1 kg = 23.98",
       "size": "1 kg = 23.98",
       "price": 11.99,
+      "badge": "Акция",
+      "category": "meat",
+      "validTo": "2027-01-02",
+      "img": ""
+    },
+    {
+      "id": "lidl-dc8b8837-78ed-44cc-9ccc-43e4ae4a6c5a",
+      "store": "lidl",
+      "deName": "Rinder-Fonduefleisch",
+      "ruName": "Говядина кусочками / Мясо кусочками",
+      "brand": "Metzgerfrisch",
+      "desc": "1 kg = 12.98",
+      "size": "1 kg = 12.98",
+      "price": 6.49,
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
@@ -133,20 +133,6 @@
       "img": ""
     },
     {
-      "id": "lidl-3541b4ea-7ca1-473e-956a-ff6078d28d92",
-      "store": "lidl",
-      "deName": "Rinder-Fonduefleisch",
-      "ruName": "Говядина кусочками / Мясо кусочками",
-      "brand": "Metzgerfrisch",
-      "desc": "1 kg = 13.58",
-      "size": "1 kg = 13.58",
-      "price": 6.79,
-      "badge": "Акция",
-      "category": "meat",
-      "validTo": "2026-12-24",
-      "img": ""
-    },
-    {
       "id": "lidl-80aa9586-7117-42f8-ac5c-837758385d75",
       "store": "lidl",
       "deName": "Raclette Käse",
@@ -161,7 +147,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-230818591",
+      "id": "lidl-txt-938160296",
       "store": "lidl",
       "deName": "Bicolor Brioche Croissant mit Himbeerfüllung",
       "ruName": "Малина / Круассан",
@@ -175,7 +161,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-149313994",
+      "id": "lidl-txt-938576701",
       "store": "lidl",
       "deName": "Roastbeef vom irischen Weiderind",
       "ruName": "Говядина (вырезка / ростбиф)",
@@ -189,7 +175,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-274545525",
+      "id": "lidl-txt-77815126",
       "store": "lidl",
       "deName": "Hähnchenbrustfilets",
       "ruName": "Куриное филе (грудка) / Курица",
@@ -203,7 +189,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-286227161",
+      "id": "lidl-txt-567423563",
       "store": "lidl",
       "deName": "Le Rustique Raclette Käse in verschiedenen Sorten",
       "ruName": "Сыр для раклета / Сыр",
@@ -217,7 +203,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-126790265",
+      "id": "lidl-txt-415306319",
       "store": "lidl",
       "deName": "Milbona Raclette Käse Classic",
       "ruName": "Сыр для раклета / Сыр",
