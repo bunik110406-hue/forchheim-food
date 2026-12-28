@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-27 07:01",
-  "weekLabel": "KW 52 · 21.12–26.12.2026",
-  "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-04-01-2027-09-01-2027-33b63b/ar/0",
-  "lidlValidTo": "2027-01-09",
+  "updatedAt": "2026-12-28 07:22",
+  "weekLabel": "KW 53 · 28.12–02.01.2027",
+  "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-28-12-2026-02-01-2027-831cf5/ar/0",
+  "lidlValidTo": "2027-01-02",
   "edekaCount": 156,
   "lidlCount": 22,
   "deals": [
@@ -147,14 +147,14 @@
       "img": ""
     },
     {
-      "id": "lidl-26af0233-3616-4449-90f9-5fc3f2ed9ab0",
+      "id": "lidl-09d0783e-ca59-41cd-bcb5-3f41d864d1fa",
       "store": "lidl",
-      "deName": "Raclette Käse Kräuter der Provence",
-      "ruName": "Сыр для раклета / Сыр",
-      "brand": "Milbona Selection",
-      "desc": "1 kg = 9.95",
-      "size": "1 kg = 9.95",
-      "price": 1.99,
+      "deName": "Schweizer Raclette Platte",
+      "ruName": "Сыр для раклета",
+      "brand": "DELUXE",
+      "desc": "1 kg = 11.63",
+      "size": "1 kg = 11.63",
+      "price": 3.49,
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
@@ -231,7 +231,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-229502112",
+      "id": "lidl-txt-789453102",
       "store": "lidl",
       "deName": "zarten Haferflocken XXL von Crownfield",
       "ruName": "Овсянка",
@@ -241,11 +241,11 @@
       "price": 1.19,
       "badge": "Акция",
       "category": "other",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
-      "id": "lidl-txt-344155726",
+      "id": "lidl-txt-602044048",
       "store": "lidl",
       "deName": "Snack Day Tortilla Chips XXL in verschiedenen Sorten",
       "ruName": "Чипсы",
@@ -255,11 +255,11 @@
       "price": 1.29,
       "badge": "Акция",
       "category": "snacks",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
-      "id": "lidl-txt-54680499",
+      "id": "lidl-txt-132815702",
       "store": "lidl",
       "deName": "Emmi Raclette Classic",
       "ruName": "Сыр для раклета",
@@ -269,11 +269,11 @@
       "price": 2.99,
       "badge": "Акция",
       "category": "dairy",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
-      "id": "lidl-txt-938725969",
+      "id": "lidl-txt-895802712",
       "store": "lidl",
       "deName": "Verschiedene Sorten Milbona Selection Raclette Käse",
       "ruName": "Сыр для раклета / Сыр",
@@ -283,11 +283,11 @@
       "price": 1.99,
       "badge": "Акция",
       "category": "dairy",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
-      "id": "lidl-txt-913016790",
+      "id": "lidl-txt-832745987",
       "store": "lidl",
       "deName": "Meggle Brot XXL",
       "ruName": "Хлеб",
@@ -297,11 +297,11 @@
       "price": 1.79,
       "badge": "Акция",
       "category": "pantry",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
-      "id": "lidl-txt-798432406",
+      "id": "lidl-txt-60092847",
       "store": "lidl",
       "deName": "Bioland Landkäse oder Gouda",
       "ruName": "Сыр гауда / Сыр",
@@ -311,7 +311,7 @@
       "price": 2.49,
       "badge": "Акция",
       "category": "dairy",
-      "validTo": "2027-01-09",
+      "validTo": "2027-01-02",
       "img": ""
     },
     {
