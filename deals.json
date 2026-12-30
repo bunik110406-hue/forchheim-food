@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29 07:45",
+  "updatedAt": "2026-12-30 07:13",
   "weekLabel": "KW 53 · 28.12–02.01.2027",
   "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-28-12-2026-02-01-2027-831cf5/ar/0",
   "lidlValidTo": "2027-01-02",
-  "edekaCount": 155,
+  "edekaCount": 156,
   "lidlCount": 21,
   "deals": [
     {
@@ -105,20 +105,6 @@
       "img": ""
     },
     {
-      "id": "lidl-6a482087-b007-4d66-a4f6-fd7f739d229f",
-      "store": "lidl",
-      "deName": "Raclette",
-      "ruName": "Сыр для раклета",
-      "brand": "Deluxe",
-      "desc": "1 kg = 15.95",
-      "size": "1 kg = 15.95",
-      "price": 3.19,
-      "badge": "Акция",
-      "category": "dairy",
-      "validTo": "2027-01-02",
-      "img": ""
-    },
-    {
       "id": "lidl-4c3c7740-e971-4793-a185-0fd81d4b654d",
       "store": "lidl",
       "deName": "Raclette Classic",
@@ -127,6 +113,20 @@
       "desc": "1 kg = 14.95",
       "size": "1 kg = 14.95",
       "price": 2.99,
+      "badge": "Акция",
+      "category": "dairy",
+      "validTo": "2027-01-02",
+      "img": ""
+    },
+    {
+      "id": "lidl-6a482087-b007-4d66-a4f6-fd7f739d229f",
+      "store": "lidl",
+      "deName": "Raclette",
+      "ruName": "Сыр для раклета",
+      "brand": "Deluxe",
+      "desc": "1 kg = 15.95",
+      "size": "1 kg = 15.95",
+      "price": 3.19,
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
@@ -144,34 +144,6 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": ""
-    },
-    {
-      "id": "lidl-79995faf-51e8-4adb-aa84-796a2a3ecf37",
-      "store": "lidl",
-      "deName": "Bio Ingwer",
-      "ruName": "",
-      "brand": "",
-      "desc": "Ursprung: China/Brasilien/Thailand, lose, 100-g",
-      "size": "",
-      "price": 0.49,
-      "badge": "Акция",
-      "category": "other",
-      "validTo": "2027-01-09",
-      "img": ""
-    },
-    {
-      "id": "lidl-1680faec-1ab0-4999-8aaf-c3698c349f61",
-      "store": "lidl",
-      "deName": "Bio Kokosnuss",
-      "ruName": "",
-      "brand": "VITASIA",
-      "desc": "Mit Strohhalm. Trinkfertig. Gekühlt. 1 Stk.",
-      "size": "",
-      "price": 2.49,
-      "badge": "Акция",
-      "category": "frozen",
-      "validTo": "2027-01-09",
       "img": ""
     },
     {
@@ -203,7 +175,21 @@
       "img": ""
     },
     {
-      "id": "lidl-2e16e69f-cb20-44bb-ab5e-7b675f861252",
+      "id": "lidl-79995faf-51e8-4adb-aa84-796a2a3ecf37",
+      "store": "lidl",
+      "deName": "Bio Ingwer",
+      "ruName": "",
+      "brand": "",
+      "desc": "Ursprung: China/Brasilien/Thailand, lose, 100-g",
+      "size": "",
+      "price": 0.49,
+      "badge": "Акция",
+      "category": "other",
+      "validTo": "2027-01-09",
+      "img": ""
+    },
+    {
+      "id": "lidl-166b5d80-94ad-471b-b2d0-001179c354d3",
       "store": "lidl",
       "deName": "Bio Lachsfilet-Portionen",
       "ruName": "Лосось / сёмга",
@@ -217,7 +203,21 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-863793329",
+      "id": "lidl-1680faec-1ab0-4999-8aaf-c3698c349f61",
+      "store": "lidl",
+      "deName": "Bio Kokosnuss",
+      "ruName": "",
+      "brand": "VITASIA",
+      "desc": "Mit Strohhalm. Trinkfertig. Gekühlt. 1 Stk.",
+      "size": "",
+      "price": 2.49,
+      "badge": "Акция",
+      "category": "frozen",
+      "validTo": "2027-01-09",
+      "img": ""
+    },
+    {
+      "id": "lidl-txt-711447835",
       "store": "lidl",
       "deName": "zarten Haferflocken XXL von Crownfield",
       "ruName": "Овсянка",
@@ -231,7 +231,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-683095510",
+      "id": "lidl-txt-175814987",
       "store": "lidl",
       "deName": "Snack Day Tortilla Chips XXL in verschiedenen Sorten",
       "ruName": "Чипсы",
@@ -245,7 +245,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-872139716",
+      "id": "lidl-txt-451615121",
       "store": "lidl",
       "deName": "Emmi Raclette Classic",
       "ruName": "Сыр для раклета",
@@ -259,7 +259,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-2072149",
+      "id": "lidl-txt-55503720",
       "store": "lidl",
       "deName": "Verschiedene Sorten Milbona Selection Raclette Käse",
       "ruName": "Сыр для раклета / Сыр",
@@ -273,7 +273,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-922710761",
+      "id": "lidl-txt-274154067",
       "store": "lidl",
       "deName": "Meggle Brot XXL",
       "ruName": "Хлеб",
@@ -287,7 +287,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-93285744",
+      "id": "lidl-txt-773558998",
       "store": "lidl",
       "deName": "Bioland Landkäse oder Gouda",
       "ruName": "Сыр гауда / Сыр",
@@ -354,7 +354,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/fc379021-cf12-4217-bf6a-940fb5cfbac4_c1_r917172_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7ff3bebd-7e11-4d42-88cb-7edcf38f26f7_c1_r917172_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240278",
@@ -368,7 +368,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e5ae84fb-0175-4868-9027-0ea82ce4ce61_c1_r895851_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/2ae30fb9-6afc-4a27-a4d0-745086ed24c7_c1_r895851_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240279",
@@ -382,7 +382,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/d2c02b68-286e-4139-958a-ec4a8ffbd94b_c1_r751646_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/4e235af0-3f68-4d62-832d-f4089a529ade_c1_r751646_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240290",
@@ -396,7 +396,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/46c04462-2b4c-47ea-aef4-e83ee6152e2f_c1_r917894_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/93e14bc2-55dc-4ae6-8795-48d0eca5e7ed_c1_r917894_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240300",
@@ -410,7 +410,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/48eb9a2a-b370-4317-b205-0670bdc02189_c1_r720618_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7eb51be8-1048-4514-88dd-4bfd9738f61a_c1_r720618_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240301",
@@ -424,7 +424,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/8408a3f1-c77b-4d64-9af3-1bb0b3864eb7_c1_r668427_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/809be1c5-ce82-4ba2-8247-72badf04aa80_c1_r668427_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240316",
@@ -438,7 +438,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/1ea50482-5caa-425e-904b-a898e08b45d7_c1_r909773_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/487e1bef-b44c-4fda-b71e-84490fbae19f_c1_r909773_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240318",
@@ -452,7 +452,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c62443ce-dae9-4ed6-b8d9-259254408f5e_c1_r773210_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ed8dba79-3ef4-4ab3-9269-52105da3b5d3_c1_r773210_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240332",
@@ -466,7 +466,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/ad5e0288-7e51-4261-99e3-4499e2db3e67_c1_r316607_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f5fb9b69-ce59-4e18-978a-f36ac3fdaabf_c1_r316607_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240337",
@@ -480,7 +480,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e5bfdbdd-b4f9-44ee-bef2-32ca7eba229b_c1_r790316_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/b090ec8f-ef31-47db-b252-c3784cb3eb89_c1_r790316_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240354",
@@ -494,7 +494,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c10020cd-c0a7-4014-975a-e3a12d377554_c1_r662460_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/67a1aeb7-d427-4c27-9ec6-dc575106f233_c1_r662460_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240346",
@@ -508,7 +508,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/505bdd2b-76c4-419b-93dc-9712ee976358_c1_r528416_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/2ff93ed2-680b-4177-ae67-f1be8671251d_c1_r528416_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240324",
@@ -522,7 +522,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/3acfdf3b-7ab6-49f6-860a-2a07e5099377_c1_r940600_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/5332ab88-fc01-48af-ab71-a5a219d08cfa_c1_r940600_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240441",
@@ -536,7 +536,7 @@
       "badge": "Superknüller",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/07034320-9f4a-4ec6-87cb-7b8725b02ef0_c1_r883507_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/3dfd928b-206e-4782-8341-0662db6cc4cf_c1_r883507_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240275",
@@ -550,7 +550,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/39e6a8c1-7d42-4ca2-a54e-553888f08fd7_c1_r802566_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7cdb69ee-2e7c-4d72-a207-a972b163dddb_c1_r802566_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240382",
@@ -564,7 +564,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9b6de204-c880-4c07-947c-5150bd3b2433_c1_r316809_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/87d9bc71-c585-4b24-be75-70c2517250a3_c1_r316809_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240349",
@@ -578,7 +578,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/84d45473-fccc-4844-91df-26ee86f5f008_c1_r732705_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/1d3cb409-0426-40fa-badb-60967bcc56be_c1_r732705_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240422",
@@ -592,7 +592,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/4679422c-8a01-491d-abf4-d91a2f0f7490_c1_r791400_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7016c190-1804-4ddc-a9d0-699ce439a621_c1_r791400_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240367",
@@ -606,7 +606,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e347da09-c14f-4c83-98c6-40b370155261_c1_r518068_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/e10182fa-b64e-44b5-bb61-18f266f597e1_c1_r518068_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240358",
@@ -620,7 +620,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/16102fc2-dcb9-4367-9a68-e2ef08335d62_c1_r756207_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/39fd0ece-3278-41d0-892f-2f756ac3c8d9_c1_r756207_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240375",
@@ -634,7 +634,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e2b7537d-bc45-4f3d-b435-1cbedfc87c12_c1_r898214_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/815f0931-375c-4a6d-aa20-a03ace98693c_c1_r898214_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240374",
@@ -648,7 +648,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/884c1cb5-38c3-4f84-8463-351589bc223e_c1_r919517_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/9f1cce3b-9a85-4342-b281-ba3935d8f7b1_c1_r919517_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240371",
@@ -662,7 +662,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e1c10ed4-3abe-45a7-b6ae-39ec468d14f2_c1_r429088_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/578d446f-30fb-41ac-a46c-ce36397b1b15_c1_r429088_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240373",
@@ -676,7 +676,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b0d876e5-41df-4abe-9e6a-28de8c460bab_c1_r914889_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7803254b-43d5-44af-8316-eed310a2e946_c1_r914889_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240383",
@@ -690,7 +690,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/1c4008aa-82ec-44e5-a25b-46555095743d_c1_r564195_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/570237bd-6f8a-4dd6-b6b3-6b3be1a13914_c1_r564195_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240450",
@@ -704,7 +704,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b1a1e273-1464-4769-afe5-5d44f5a25cd5_c1_r683395_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/c17f1ac8-d48c-4e75-9fcd-adad66197c10_c1_r683395_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240421",
@@ -718,7 +718,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/41ea3b80-5fdb-4902-9af6-03aa76e53651_c1_r740842_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/54230ddc-4812-44a8-8d95-bef4c3eb7b27_c1_r740842_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240429",
@@ -732,7 +732,7 @@
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/7331e6ff-1d67-4c46-9e31-c0e63382f1c7_c1_r806729_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/53e6cf19-90da-4124-80db-c826ed4ac6e5_c1_r806729_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239825",
@@ -746,7 +746,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/24ab620b-a28d-4925-986b-e3738cf76e9a_c1_r724275_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/fc6a7d47-fc88-4dcf-9143-6ea843ee6071_c1_r724275_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239833",
@@ -760,7 +760,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e40ba112-b806-4df2-9822-36ff956e8f01_c1_r549428_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/503c90f0-563e-4151-848e-38b13426baee_c1_r549428_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239845",
@@ -774,7 +774,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/7b3a7e7a-d9f7-4927-af6d-f14ddf2ee874_c1_r660888_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/00e28a6d-bab5-4d28-8cae-12b8503b4bec_c1_r660888_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239935",
@@ -788,7 +788,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/13cc7756-c220-4c3b-a86c-41cbc1f6a8fa_c1_r730867_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/de3acc2b-2693-4e0f-8981-4cb402876684_c1_r730867_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240015",
@@ -802,7 +802,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/0f7f64b7-4501-4042-a2c6-17c32766390f_c1_r512994_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8629c1c0-d7d3-4b0d-afbd-676930b07228_c1_r512994_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240104",
@@ -816,7 +816,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e5a36d67-881d-4c45-8272-320bfc26cea7_c1_r925346_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/fad011b8-3803-4631-a802-ade5379237c1_c1_r925346_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240071",
@@ -830,7 +830,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f7700738-b335-4413-96e9-cabee898ebfb_c1_r836886_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/9bd1e14b-6346-47a0-bbf1-21cbcfe7a6c3_c1_r836886_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240139",
@@ -844,7 +844,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e5e7b963-7c50-4242-94c5-a20cb99c4492_c1_r917370_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/5161aa74-5cc3-4074-849a-a618be485776_c1_r917370_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240194",
@@ -858,7 +858,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/05020abe-c174-42af-a947-e1807cc5719a_c1_r710898_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/900fd1a0-347d-414c-a02b-9ba628cd9d45_c1_r710898_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240611",
@@ -872,7 +872,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/ada3f952-e291-4941-b919-faff284e598f_c1_r921483_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8a009e79-aced-4ccd-9cb6-2116580fb03b_c1_r921483_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240666",
@@ -886,7 +886,7 @@
       "badge": "Superknüller",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f696f5c6-f63c-438a-acce-aceb0cdc8bd3_c1_r726711_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d106fb4e-95e2-46e2-8243-17e265d3f1ee_c1_r726711_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239828",
@@ -900,7 +900,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a2bda8d8-ddf9-4ef0-aaae-cdb76fc0bdbd_c1_r905843_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/7390386a-c3ed-4be7-81dd-da671fa0a953_c1_r905843_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240029",
@@ -914,7 +914,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e392bde2-e01b-4177-9036-2290f80c2bb6_c1_r868387_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f1115254-efa3-4310-8084-05198d9076b3_c1_r868387_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240044",
@@ -928,7 +928,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/00329c0d-ed63-4d76-aa7c-60e0167b7fa4_c1_r515940_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/516a27b7-91fa-4e60-a986-17beeeb560f1_c1_r515940_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240075",
@@ -942,7 +942,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/3035851f-d0f5-4e30-85ed-3c08425b01b9_c1_r551304_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a2fd94ed-3846-4e26-875c-cc6e257954c8_c1_r551304_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240061",
@@ -956,7 +956,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/7f39a22e-447b-49d4-9dec-012236568b17_c1_r653644_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/377a0fbf-cf0d-4750-a19a-c3e4430d193d_c1_r653644_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240102",
@@ -970,7 +970,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f58587d9-3729-4174-9c12-93aa7b79d39f_c1_r555487_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8d470073-7a1e-4b05-b23f-aaffba16c2f1_c1_r555487_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240120",
@@ -984,7 +984,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/48162936-21ee-4c22-ab16-c8a08843e4bd_c1_r898076_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/fcec9ac3-7510-45dc-aefa-b8f7b5fa0a71_c1_r898076_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240162",
@@ -998,7 +998,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/3b4e9dcd-4e2d-48aa-b73c-012794e44e07_c1_r525988_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/55ba26d4-da27-4f80-8e1e-37b50b876ed6_c1_r525988_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240461",
@@ -1012,7 +1012,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/187790e2-954b-48cd-b74c-8f549b400098_c1_r885903_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/69f0636b-65a3-4019-b176-ad8f6f61b13b_c1_r885903_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240584",
@@ -1026,7 +1026,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/2789b7df-7aa4-42ac-b06b-192f38143679_c1_r930942_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/e89d59fa-df21-4940-bc31-32cf0c3cd26f_c1_r930942_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240641",
@@ -1040,7 +1040,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/2b62ff2d-e0db-4614-b944-9476d1bb931e_c1_r854350_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/bf1ba6cd-bf72-4cec-834f-000e32dc52a7_c1_r854350_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240660",
@@ -1054,7 +1054,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a6c4e3e6-420d-40f4-aaa0-eea0028f09e4_c1_r869699_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/97d10c3c-e35c-4c8d-ac3e-cda854179fac_c1_r869699_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240675",
@@ -1068,7 +1068,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b0d7999a-41b0-465b-9537-944f55fce4e9_c1_r863168_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/73677cf1-9635-4556-b66f-f3f5fba2cea9_c1_r863168_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240800",
@@ -1082,7 +1082,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/22ed5423-6c8f-4f6e-b156-fea438d25f26_c1_r892921_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a65053c8-c75f-4243-9c7b-93047d7d5e6a_c1_r892921_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241078",
@@ -1096,7 +1096,7 @@
       "badge": "Акция",
       "category": "pantry",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c3d544c0-8d84-4cf8-9a86-cc4485eb92b5_c1_r145067_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a390af3a-47f4-4965-99fc-40610f9894f8_c1_r145067_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240499",
@@ -1110,7 +1110,7 @@
       "badge": "Superknüller",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/bd5525bb-7f7f-4921-8cd7-e03a7ce91a5f_c1_r932388_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/de97d1b7-fccc-4431-8efc-910e1974911c_c1_r932388_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240459",
@@ -1124,7 +1124,7 @@
       "badge": "Superknüller",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/4e993fb4-4edc-427a-8c39-98593528baab_c1_r768051_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/9371cca8-5d64-4b44-a7f4-cb165310223f_c1_r768051_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240509",
@@ -1138,7 +1138,7 @@
       "badge": "Superknüller",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b3bc95b5-143e-4c7d-99c0-d0faecfbd0de_c1_r906461_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/834d2df2-ca8f-493e-b324-dcbdbe71b852_c1_r906461_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240483",
@@ -1152,7 +1152,7 @@
       "badge": "Superknüller",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/32adcd16-7fdb-45f7-82d7-efa2359ba9df_c1_r789377_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/c100acad-c5f8-4ae2-aa1c-644befebccad_c1_r789377_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240501",
@@ -1166,7 +1166,7 @@
       "badge": "Акция",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/801c14dc-0209-4982-ac7d-2fc7d695928f_c1_r908439_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ebd3e0c5-b996-4031-9e20-3c1f2297d8a2_c1_r908439_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240488",
@@ -1180,7 +1180,7 @@
       "badge": "Акция",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/bcdf805e-b108-4f3c-a540-4828d01b306c_c1_r916648_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d8435d9b-b8ac-4015-aaee-1140e050802d_c1_r916648_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240495",
@@ -1194,7 +1194,7 @@
       "badge": "Акция",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a9704eef-0d2f-4fbf-8a9a-46633e6bb4fd_c1_r789333_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a8e0c56e-ff77-427b-8697-c29ae42b6391_c1_r789333_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240519",
@@ -1208,7 +1208,7 @@
       "badge": "Акция",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/98e720af-a0a1-4682-a501-05da941822a1_c1_r875242_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/bfe9672c-87dd-49c2-8d5f-a4cefa636bf3_c1_r875242_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240580",
@@ -1222,7 +1222,7 @@
       "badge": "Акция",
       "category": "frozen",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a091c97a-71ca-4e98-9865-8f4b85249656_c1_r929950_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/c88f4ba3-c1b0-45f1-9fc3-105a65791264_c1_r929950_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240772",
@@ -1236,7 +1236,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e948e5fd-9d6f-4486-9736-9b21b3a5449b_c1_r485882_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/aa08f82e-b618-4c55-9f25-ef5c91de12db_c1_r485882_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240780",
@@ -1250,7 +1250,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/aa5991cb-0d46-4deb-9425-873a524a3eab_c1_r786327_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/1e47c98f-a9fd-4ead-8903-52f5d13fedc1_c1_r786327_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241075",
@@ -1264,7 +1264,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b4e6e6d9-6d4f-4a7a-a852-ce134c2b9188_c1_r495218_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/756e651b-3856-4bdd-89dd-336e27c46d6c_c1_r495218_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241063",
@@ -1278,7 +1278,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/583207f7-f317-4e5a-a8af-0ef467ec6952_c1_r554797_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/9a462bca-b5d9-4d9a-88a3-3446fae24d03_c1_r554797_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241056",
@@ -1292,7 +1292,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/2f8e2e67-295a-47ad-a81d-c7bdde94efe2_c1_r400293_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/689c8da9-77dd-41ea-94dc-9730493578ab_c1_r400293_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241079",
@@ -1306,7 +1306,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b4d51ee4-0e30-495f-9f9b-0ab12cc1366d_c1_r521154_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/122ecf89-b393-4bfe-94e7-5bc79ca06a2f_c1_r521154_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241077",
@@ -1320,7 +1320,7 @@
       "badge": "Акция",
       "category": "fish",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b48c8d5e-46f9-430e-84a8-247e479c96c3_c1_r335358_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/5133c513-815e-4a7a-837a-3667e099c270_c1_r335358_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240820",
@@ -1334,7 +1334,7 @@
       "badge": "Superknüller",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/03556b59-3cf1-43f2-83fc-f15c5b6be8ae_c1_r900583_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/fe938e15-9fa4-4325-bc1e-1a00a2998a2f_c1_r900583_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240817",
@@ -1348,7 +1348,7 @@
       "badge": "Superknüller",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/86323986-7357-4644-acab-010d9ab20d3c_c1_r907977_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/20464394-b974-4152-8729-f182f12041c4_c1_r907977_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240729",
@@ -1362,7 +1362,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/7b96199e-dc54-464f-9396-a19e8c44132a_c1_r486482_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/453ee3b7-d5e9-4a3f-bc1d-608c9f7c2bef_c1_r486482_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240732",
@@ -1376,7 +1376,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/0928e76a-bcec-4535-9dac-7ef50d21b1dc_c1_r335338_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/0864d990-ad0b-4e6c-acd7-f0545fded582_c1_r335338_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240762",
@@ -1390,7 +1390,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/91abf820-2924-4c70-89e7-d0f9ac786387_c1_r306975_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/cd1d3a0d-91cb-4138-9797-ae041ec30015_c1_r306975_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240747",
@@ -1404,7 +1404,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c44dc5e7-62aa-40c8-a5b5-0a0a56697c98_c1_r524826_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/71b6195d-54fb-4acb-b3bd-3a32c768e943_c1_r524826_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240782",
@@ -1418,7 +1418,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/fb6ea61f-d965-4d8e-b652-2fc1f3498d37_c1_r774730_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/880dd37b-bf65-4f61-ad7a-640728ade978_c1_r774730_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240801",
@@ -1432,7 +1432,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/bc0070e9-5104-4f63-a056-65317800669c_c1_r902215_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/cdcfebd5-aad2-4a8b-8b88-86596ee6d62c_c1_r902215_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240788",
@@ -1446,7 +1446,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/86d002e2-c16d-4f22-9ed6-0acc4893f6fa_c1_r879649_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f92fc212-2aa6-40f7-88c4-c7451876ccb5_c1_r879649_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240743",
@@ -1460,7 +1460,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/65f05f65-8d5f-4cf1-bf3c-ade16bfe99b5_c1_r766519_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/fb7467dd-aeff-4c3f-adbb-7894ae0aa4ca_c1_r766519_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240742",
@@ -1474,7 +1474,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/317a9987-5d07-4d9e-a076-a1e24ec1725d_c1_r527094_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/353433db-2b68-45cf-934e-91d438ae3091_c1_r527094_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240744",
@@ -1488,7 +1488,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9df08315-288c-439e-832b-52186b17f509_c1_r521726_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f72cfac7-7005-46de-a786-8c6a95b439a6_c1_r521726_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240761",
@@ -1502,7 +1502,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/53297bcd-1b39-41a8-a114-8b24fc92a24b_c1_r376211_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/51e1bf00-1347-4cca-b890-1a8306a8fd62_c1_r376211_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240751",
@@ -1516,7 +1516,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/991ebcbd-84d0-469c-8d1a-aac63772e4e1_c1_r566199_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/4d2f89a8-53bd-4142-8736-1b4d84cffc5b_c1_r566199_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240818",
@@ -1530,7 +1530,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9a826503-594a-41f2-9173-37b6988a30b0_c1_r692350_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/03d60554-e42a-4edb-a16c-75096f235d84_c1_r692350_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240794",
@@ -1544,7 +1544,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f4dfb130-52ee-44c1-bd7d-348d527c9ac2_c1_r889446_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/1a2d6d1a-02fa-412f-a0eb-c68a2b3850f0_c1_r889446_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240779",
@@ -1558,7 +1558,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/11058ae5-d90a-432f-8717-6f8a3142a7af_c1_r577897_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/83b7d5c0-6879-473e-a93a-e952bf7b2332_c1_r577897_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240822",
@@ -1572,7 +1572,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c65c28b7-8cc4-45f9-9f0d-c68baf89b8be_c1_r810870_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/24273eae-80f3-4052-acd7-378920e05d09_c1_r810870_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240864",
@@ -1586,7 +1586,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f91a7ea6-1148-4483-a641-09b01c1fc1a5_c1_r934554_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/e98bba03-fde4-4f50-b160-a9d0f4fb6a8d_c1_r934554_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240880",
@@ -1600,7 +1600,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/5af58748-c19e-4605-9fc5-62a44843e259_c1_r515052_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/19f17a9a-bc5c-480c-90b8-4057a63b559e_c1_r515052_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240872",
@@ -1614,7 +1614,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/6148f6de-f036-4dee-8406-8ead8c911fac_c1_r522156_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/1c3b819f-4436-41d7-885b-8f408433aab0_c1_r522156_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240912",
@@ -1628,7 +1628,21 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c542b04b-5aca-4887-bfbf-48466a680460_c1_r527100_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/2e3a1cb8-adfe-4f9d-81c7-8eaff51373f4_c1_r527100_1136x1136.png?imwidth=360"
+    },
+    {
+      "id": "edeka-16241252",
+      "store": "edeka",
+      "deName": "Bratwurstgehäck oder Thüringer Mett",
+      "ruName": "Колбаски для жарки / Колбаса",
+      "brand": "",
+      "desc": "deftig gewürzt, 100 g",
+      "size": "100 g",
+      "price": 0.49,
+      "badge": "Акция",
+      "category": "meat",
+      "validTo": "2026-12-30",
+      "img": "https://offer-images.api.edeka/ace9f88a-e80d-4e13-a66e-7a5489bf179f_c1_r586503_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240908",
@@ -1642,7 +1656,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/954049a6-ced5-4668-bc0e-60145612dd15_c1_r522328_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a076aecd-3ab2-48a5-9895-48d2dc0f6a44_c1_r522328_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240906",
@@ -1656,7 +1670,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/cde6b9d9-aa50-41a3-b341-efadb603569a_c1_r515206_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/af6173ac-8275-4ac6-83eb-b425866053d3_c1_r515206_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240937",
@@ -1670,7 +1684,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/19d6d559-70b3-479e-b103-099218b68290_c1_r529798_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/6924d7f8-a4b1-4552-8d6e-60c58814c090_c1_r529798_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240892",
@@ -1684,7 +1698,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/98011237-18d6-4700-a279-7cc57bc3965f_c1_r515090_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/1eb08b73-fb2e-4eb2-ae8c-5b0ec32c0b65_c1_r515090_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240940",
@@ -1698,7 +1712,7 @@
       "badge": "Акция",
       "category": "meat",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f06676a0-58a7-4f74-b37d-31e1fcb59d4b_c1_r904797_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/340bebff-675b-4fe7-b016-872061fcb309_c1_r904797_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239672",
@@ -1712,7 +1726,7 @@
       "badge": "Superknüller",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/bda4e96e-b459-4402-a149-2524b9c7b652_c1_r880757_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/015b04ec-345a-4605-ac4a-2a97c62f75d2_c1_r880757_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240601",
@@ -1726,7 +1740,7 @@
       "badge": "Superknüller",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9fe38eae-1b6a-4dc2-9259-4d2b612bb6df_c1_r937284_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/10317a65-d3d5-4ed9-9e4e-d01c4d717e3b_c1_r937284_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240608",
@@ -1740,7 +1754,7 @@
       "badge": "Superknüller",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9b30b3d0-052d-4003-a9b6-fee3d7a34cd9_c1_r346792_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8cfcfa71-f6c4-46e2-8da9-2ea4ee248d25_c1_r346792_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240654",
@@ -1754,7 +1768,7 @@
       "badge": "Superknüller",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/895dc1fd-3749-471a-88fd-ebf0b4cef3bd_c1_r934594_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/478b3b20-2732-4e16-8965-24d03df9827c_c1_r934594_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239651",
@@ -1768,7 +1782,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/81c22856-2fda-4eee-9b7e-e4fbc1a99d1c_c1_r536186_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/4281a951-2a89-4d27-ac79-d1f8f5a14b05_c1_r536186_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239673",
@@ -1782,7 +1796,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/ca82a16b-1420-46d1-b98c-91daff090b05_c1_r783473_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/3503a98f-1e34-4f3e-b029-9ce3f0463e51_c1_r783473_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239704",
@@ -1796,7 +1810,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/eadfd1cc-54b8-42f5-b18c-76fbc51383c4_c1_r552823_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ca30bed7-3b0d-42cf-9268-55c93348eff8_c1_r552823_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239691",
@@ -1810,7 +1824,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/45561aa3-ce23-4763-9598-ed407b0f4bec_c1_r783859_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/222940e6-5a39-4cf8-95ba-421d4e6ffa7b_c1_r783859_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239725",
@@ -1824,7 +1838,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/8a145feb-8499-4d98-976d-e7f2a6e29db7_c1_r832406_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d49bc223-78e0-4a85-a857-de91dd4cd6f9_c1_r832406_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239787",
@@ -1838,7 +1852,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/5c46fca3-51af-4393-8d69-3a872defea9f_c1_r546258_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/79255a34-39de-48a6-939f-e1c253739ded_c1_r546258_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240629",
@@ -1852,7 +1866,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/573ea624-ee9d-45ca-8a1f-e4d2a6421c73_c1_r753574_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/222e2219-32db-4c38-956f-60192f54ecab_c1_r753574_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240644",
@@ -1866,7 +1880,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a7e030ab-a188-4fca-9211-196c1a9f10d1_c1_r567875_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/63dd02ba-840f-4e70-b15c-d7d37776b183_c1_r567875_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240973",
@@ -1880,7 +1894,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/7432bc2a-dec5-4036-9b94-62cd9ca4ec86_c1_r875264_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/4f51bf7d-8f30-44a8-abb8-a034323886e9_c1_r875264_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241020",
@@ -1894,7 +1908,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/6392b8ac-9fe6-4a72-9a6c-b124329fc0ba_c1_r908021_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/0ed38464-9db0-40f5-a553-ebf6805cb372_c1_r908021_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241003",
@@ -1908,7 +1922,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/ccb88e7d-0acb-41c9-9202-2829e5aa8357_c1_r592956_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/3c5a09e3-38d7-480e-afe3-4da4b815c068_c1_r592956_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241038",
@@ -1922,7 +1936,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/029c3ff0-d128-4714-b922-7d026b4d9f4d_c1_r514106_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f078f2dd-2307-42a5-8859-ffc7ece99ca7_c1_r514106_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16241036",
@@ -1936,7 +1950,7 @@
       "badge": "Акция",
       "category": "drinks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/4b17090c-8e02-4bc5-be8d-98ee1c8aed16_c1_r768823_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/98aee225-8f48-49c1-82f9-5ba5c0c53834_c1_r768823_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239855",
@@ -1950,7 +1964,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/ad99ae77-7b88-4346-9777-88f849e3b063_c1_r934254_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a8b20b70-1548-4ded-8906-b6fb52843234_c1_r934254_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239854",
@@ -1964,7 +1978,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/8a40a682-cc99-4f7a-8bc8-58e2575b3556_c1_r714527_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/e924dd25-102b-49ee-b01c-31de5e6b690a_c1_r714527_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239865",
@@ -1978,7 +1992,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/70ebf694-bdab-48df-a2ef-eb075c72945c_c1_r916612_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/bc2c0f4f-7e3c-45db-b7fa-091fa2e07d8a_c1_r916612_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239893",
@@ -1992,7 +2006,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/2fbff63e-19e5-4405-a324-e1cac52bc836_c1_r591568_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/93116e54-b251-42f3-95c6-942ddd5bcb70_c1_r591568_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239934",
@@ -2006,7 +2020,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/159cde9c-b86e-409e-9729-c026170c39e3_c1_r886807_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d0f47e36-11cc-46ac-988f-d3cc399aeead_c1_r886807_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239860",
@@ -2020,7 +2034,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/e2d6fe78-7d6d-4962-b6eb-7b2c58dd2612_c1_r817304_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/3c5d8bd8-d8a4-49b0-a7e1-a87df867c2d2_c1_r817304_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239912",
@@ -2034,7 +2048,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/2d204762-4ce3-48ce-a37c-21cd92420893_c1_r689058_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/68c13cb8-8274-4ad2-b88f-d8c53d169b51_c1_r689058_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239897",
@@ -2048,7 +2062,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/5beab07d-67f6-4e15-a90b-be3e984d3b31_c1_r791606_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/70700dc1-45a8-4b02-b73c-1c5fb03b3cf1_c1_r791606_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239926",
@@ -2062,7 +2076,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a937d56e-d8ca-4038-bde4-733aa710588f_c1_r747352_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d8c94ec9-a51d-4a32-90e0-5f45a6c6ba7f_c1_r747352_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239971",
@@ -2076,7 +2090,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/5cde1b4b-371a-4252-9136-626c17a9a428_c1_r909899_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/912b6e40-cf10-4605-b060-1ab54905c6cc_c1_r909899_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239965",
@@ -2090,7 +2104,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/804936f9-193d-4c73-a365-0bb875d0bd7c_c1_r897858_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/c3b05a65-fba0-4523-9e9e-1f499f03f27c_c1_r897858_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240680",
@@ -2104,7 +2118,7 @@
       "badge": "Superknüller",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/bb761549-7196-49e2-a770-a1b25db590e1_c1_r838477_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/05a6f601-f6a6-4f9b-8289-ded01d839ff7_c1_r838477_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239835",
@@ -2118,7 +2132,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/0d5aaf6f-d114-40f6-90bd-b173bfbc719d_c1_r557111_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f6802cf8-c221-45b0-9ea6-3e7206bf94d1_c1_r557111_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239849",
@@ -2132,7 +2146,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/0fd993bc-36cb-4800-af4b-a583a3192086_c1_r669620_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/b8a1caf9-c109-42ab-8354-195e87708ac0_c1_r669620_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239890",
@@ -2146,7 +2160,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/b187615b-5cf0-4e2e-9082-4505d508624a_c1_r880395_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/02cfec7b-2234-4e01-b623-9210d8b0c836_c1_r880395_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239875",
@@ -2160,7 +2174,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a7cbb62d-7ae3-46f9-a4bc-231bee5544e9_c1_r732583_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/57cda3e0-7f1b-455f-afd4-adcf43f2b09b_c1_r732583_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239904",
@@ -2174,7 +2188,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/fdecefc4-6be9-4b9c-9947-d5081b805dbd_c1_r558715_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f032f63d-09b6-465b-95cf-95cc93948542_c1_r558715_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239891",
@@ -2188,7 +2202,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/1449d395-5c6b-4c20-afdd-ce241c5b69b0_c1_r851774_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ec545f4a-eb7a-4ec3-a734-c9b8c6b80e2b_c1_r851774_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239927",
@@ -2202,7 +2216,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f81ffc1b-c42a-4435-895b-f5a3f687950d_c1_r902019_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a93995de-315c-43f6-b04e-0a69e4fed2ad_c1_r902019_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239925",
@@ -2216,7 +2230,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/127102a6-7ce9-4b9d-bfac-5736c36247cf_c1_r787331_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ac7934a7-af48-46e2-80d8-50ce08d37791_c1_r787331_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239923",
@@ -2230,7 +2244,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/47ece15a-5b3c-4e29-bc66-af17f44951fa_c1_r910263_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/b917e2ef-ca58-41de-973f-b92820ae5896_c1_r910263_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239969",
@@ -2244,7 +2258,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/22fae689-2a90-4279-bced-810dfa9f814f_c1_r526360_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a3fed195-2ce7-4726-8a4d-60b194e2c416_c1_r526360_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239993",
@@ -2258,7 +2272,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f9a944ff-da2a-481c-bb2d-73aa359fdde5_c1_r727561_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f81ee8e5-ec02-4ff1-b884-b915029aabce_c1_r727561_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16239994",
@@ -2272,7 +2286,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a9655949-2be8-42bc-aa2b-e32c8d5f41a6_c1_r866569_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/08a0bb6a-7af3-4398-aa18-73b4894c2ea8_c1_r866569_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240013",
@@ -2286,7 +2300,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/1fa83d8f-a0d0-4246-ac92-f323c8b473f1_c1_r816384_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/ffd39c98-d939-4e3d-8c8b-0a0d26e97a5c_c1_r816384_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240020",
@@ -2300,7 +2314,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a09eb318-ba9f-4b09-a0e0-6eaf218b1225_c1_r866519_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a418970a-fcb4-4cbb-909a-22bd89e310dd_c1_r866519_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240011",
@@ -2314,7 +2328,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/5f847cae-a885-490b-bc87-1a587a9644e5_c1_r843341_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/63e53050-9efd-4e2c-95d0-7c2ff2064d4f_c1_r843341_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240070",
@@ -2328,7 +2342,7 @@
       "badge": "Акция",
       "category": "snacks",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/f6243279-5511-4567-b6c7-6609851c58e7_c1_r325658_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8c5e6e7e-85cb-4dbf-86ed-5f3a4fa6f41e_c1_r325658_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240198",
@@ -2342,7 +2356,7 @@
       "badge": "Superknüller",
       "category": "household",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/58116d0f-1fc1-49fe-9f9f-3c433c583935_c1_r873878_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/a0923f20-a8ac-48ef-a625-837eff2399c6_c1_r873878_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240203",
@@ -2356,7 +2370,7 @@
       "badge": "Superknüller",
       "category": "household",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a3e2ba2e-1758-492a-ae1c-34c47ed08318_c1_r902529_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/497c4156-7f60-4fb3-ae77-17b9dfbab19b_c1_r902529_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240211",
@@ -2370,7 +2384,7 @@
       "badge": "Superknüller",
       "category": "household",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c3534f10-7dda-4e4e-9d9f-9b6355ff8bc2_c1_r926902_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/d5c59b7c-49bf-4015-8f4a-a10147b9103d_c1_r926902_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240240",
@@ -2384,7 +2398,7 @@
       "badge": "Акция",
       "category": "household",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c8489f7c-b670-434c-8a33-663101207066_c1_r912701_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/8c32c01c-3279-47dd-9f98-ef282931861f_c1_r912701_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240237",
@@ -2398,7 +2412,7 @@
       "badge": "Акция",
       "category": "household",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/c6ee0717-a87a-4341-a9f7-089695c60189_c1_r897872_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/9b2ef6f5-cb8f-4417-9a1b-65df6f3074f3_c1_r897872_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240678",
@@ -2412,7 +2426,7 @@
       "badge": "Superknüller",
       "category": "other",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/4272505b-b2b3-419d-8f74-328adc43a3f0_c1_r826650_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/bf7dcb65-59c9-4398-8bb1-5b751d7477fd_c1_r826650_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240668",
@@ -2426,7 +2440,7 @@
       "badge": "Акция",
       "category": "other",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9e967411-40a6-4efe-b877-da6e4a45ae78_c1_r406372_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/94bc5b45-ef7a-4d2d-ba4f-1b82a7bb2cd4_c1_r406372_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240684",
@@ -2440,7 +2454,7 @@
       "badge": "Акция",
       "category": "other",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/9511bef1-e92e-49e4-90c7-f54e78dcc99d_c1_r862364_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/c9c5545f-f22a-472e-861e-fdb0ab7f784a_c1_r862364_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240693",
@@ -2454,7 +2468,7 @@
       "badge": "Акция",
       "category": "other",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/a59e6a96-0717-4bbe-a5ff-3cde3dc2340e_c1_r337512_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/f36967dd-2036-4b31-87ab-eb29dee02388_c1_r337512_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240673",
@@ -2468,7 +2482,7 @@
       "badge": "Акция",
       "category": "other",
       "validTo": "2027-01-02",
-      "img": "https://offer-images.api.edeka/236e7e56-7196-4eb8-bf71-825ac0baac3b_c1_r912123_1136x1136.png?imwidth=360"
+      "img": "https://offer-images.api.edeka/6a4a0b3c-37ab-43a7-8db6-5fe87e6cbdb8_c1_r912123_1136x1136.png?imwidth=360"
     }
   ]
 }
