@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30 07:13",
+  "updatedAt": "2026-12-31 07:14",
   "weekLabel": "KW 53 · 28.12–02.01.2027",
   "lidlFlyerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-28-12-2026-02-01-2027-831cf5/ar/0",
   "lidlValidTo": "2027-01-02",
-  "edekaCount": 156,
+  "edekaCount": 155,
   "lidlCount": 21,
   "deals": [
     {
@@ -105,20 +105,6 @@
       "img": ""
     },
     {
-      "id": "lidl-4c3c7740-e971-4793-a185-0fd81d4b654d",
-      "store": "lidl",
-      "deName": "Raclette Classic",
-      "ruName": "Сыр для раклета",
-      "brand": "EMMI",
-      "desc": "1 kg = 14.95",
-      "size": "1 kg = 14.95",
-      "price": 2.99,
-      "badge": "Акция",
-      "category": "dairy",
-      "validTo": "2027-01-02",
-      "img": ""
-    },
-    {
       "id": "lidl-6a482087-b007-4d66-a4f6-fd7f739d229f",
       "store": "lidl",
       "deName": "Raclette",
@@ -127,6 +113,20 @@
       "desc": "1 kg = 15.95",
       "size": "1 kg = 15.95",
       "price": 3.19,
+      "badge": "Акция",
+      "category": "dairy",
+      "validTo": "2027-01-02",
+      "img": ""
+    },
+    {
+      "id": "lidl-4c3c7740-e971-4793-a185-0fd81d4b654d",
+      "store": "lidl",
+      "deName": "Raclette Classic",
+      "ruName": "Сыр для раклета",
+      "brand": "EMMI",
+      "desc": "1 kg = 14.95",
+      "size": "1 kg = 14.95",
+      "price": 2.99,
       "badge": "Акция",
       "category": "dairy",
       "validTo": "2027-01-02",
@@ -189,20 +189,6 @@
       "img": ""
     },
     {
-      "id": "lidl-166b5d80-94ad-471b-b2d0-001179c354d3",
-      "store": "lidl",
-      "deName": "Bio Lachsfilet-Portionen",
-      "ruName": "Лосось / сёмга",
-      "brand": "FISCHERSTOLZ",
-      "desc": "1 kg = 27.98",
-      "size": "1 kg = 27.98",
-      "price": 13.99,
-      "badge": "Акция",
-      "category": "fish",
-      "validTo": "2027-12-31",
-      "img": ""
-    },
-    {
       "id": "lidl-1680faec-1ab0-4999-8aaf-c3698c349f61",
       "store": "lidl",
       "deName": "Bio Kokosnuss",
@@ -217,7 +203,21 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-711447835",
+      "id": "lidl-166b5d80-94ad-471b-b2d0-001179c354d3",
+      "store": "lidl",
+      "deName": "Bio Lachsfilet-Portionen",
+      "ruName": "Лосось / сёмга",
+      "brand": "FISCHERSTOLZ",
+      "desc": "1 kg = 27.98",
+      "size": "1 kg = 27.98",
+      "price": 13.99,
+      "badge": "Акция",
+      "category": "fish",
+      "validTo": "2027-12-31",
+      "img": ""
+    },
+    {
+      "id": "lidl-txt-199386434",
       "store": "lidl",
       "deName": "zarten Haferflocken XXL von Crownfield",
       "ruName": "Овсянка",
@@ -231,7 +231,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-175814987",
+      "id": "lidl-txt-608512050",
       "store": "lidl",
       "deName": "Snack Day Tortilla Chips XXL in verschiedenen Sorten",
       "ruName": "Чипсы",
@@ -245,7 +245,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-451615121",
+      "id": "lidl-txt-128468353",
       "store": "lidl",
       "deName": "Emmi Raclette Classic",
       "ruName": "Сыр для раклета",
@@ -259,7 +259,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-55503720",
+      "id": "lidl-txt-803443166",
       "store": "lidl",
       "deName": "Verschiedene Sorten Milbona Selection Raclette Käse",
       "ruName": "Сыр для раклета / Сыр",
@@ -273,7 +273,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-274154067",
+      "id": "lidl-txt-844947072",
       "store": "lidl",
       "deName": "Meggle Brot XXL",
       "ruName": "Хлеб",
@@ -287,7 +287,7 @@
       "img": ""
     },
     {
-      "id": "lidl-txt-773558998",
+      "id": "lidl-txt-670447086",
       "store": "lidl",
       "deName": "Bioland Landkäse oder Gouda",
       "ruName": "Сыр гауда / Сыр",
@@ -1629,20 +1629,6 @@
       "category": "meat",
       "validTo": "2027-01-02",
       "img": "https://offer-images.api.edeka/2e3a1cb8-adfe-4f9d-81c7-8eaff51373f4_c1_r527100_1136x1136.png?imwidth=360"
-    },
-    {
-      "id": "edeka-16241252",
-      "store": "edeka",
-      "deName": "Bratwurstgehäck oder Thüringer Mett",
-      "ruName": "Колбаски для жарки / Колбаса",
-      "brand": "",
-      "desc": "deftig gewürzt, 100 g",
-      "size": "100 g",
-      "price": 0.49,
-      "badge": "Акция",
-      "category": "meat",
-      "validTo": "2026-12-30",
-      "img": "https://offer-images.api.edeka/ace9f88a-e80d-4e13-a66e-7a5489bf179f_c1_r586503_1136x1136.png?imwidth=360"
     },
     {
       "id": "edeka-16240908",
